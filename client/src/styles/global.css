@@ -24,9 +24,11 @@
   --logo-right: 2vw;
   --logo-height: clamp(64px, 11vh, 110px);
   /* Shared z-index scale */
-  --z-wallpaper: 0;
-  --z-logo: 1;
-  --z-icons: 2;
+  --z-sky: 0;
+  --z-clouds: 1;
+  --z-hills: 2;
+  --z-logo: 4;
+  --z-icons: 5;
   --z-window: 25;
   --z-taskbar: 40;
   --z-start-backdrop: 50;
@@ -103,7 +105,7 @@ h6 {
   image-rendering: pixelated;
 }
 
-/* Desktop container & unmodified wallpaper */
+/* Desktop container */
 .xp-desktop {
   position: relative;
   width: 100%;
@@ -111,24 +113,6 @@ h6 {
   height: 100dvh;
   overflow: hidden;
   overscroll-behavior: none;
-}
-
-.xp-wallpaper {
-  position: fixed;
-  inset: 0;
-  background-image: url('../assets/wallpaper-landscape.jpg');
-  background-size: cover;
-  background-position: center center;
-  background-repeat: no-repeat;
-  image-rendering: pixelated;
-  z-index: var(--z-wallpaper);
-  pointer-events: none;
-}
-
-@media (max-aspect-ratio: 1/1) {
-  .xp-wallpaper {
-    background-position: 30% bottom;
-  }
 }
 
 /* Dev-only reference alignment overlay (?overlay=1) */
@@ -469,120 +453,6 @@ h6 {
   line-height: 1;
 }
 
-/* Start Menu */
-.xp-start-backdrop {
-  position: fixed;
-  inset: 0;
-  background: transparent;
-  z-index: var(--z-start-backdrop);
-}
-
-.xp-start-menu {
-  position: fixed;
-  left: max(4px, env(safe-area-inset-left));
-  bottom: calc(var(--taskbar-height) + env(safe-area-inset-bottom) + 2px);
-  width: min(276px, calc(100vw - 16px));
-  max-height: calc(100dvh - var(--taskbar-height) - env(safe-area-inset-bottom) - 24px);
-  display: flex;
-  flex-direction: column;
-  background-color: #ffffff;
-  border: 2px solid #1648b8;
-  border-radius: 8px 8px 0 0;
-  box-shadow: 4px 4px 14px rgba(0, 0, 0, 0.42);
-  overflow: hidden;
-  z-index: var(--z-start-menu);
-}
-
-.xp-start-menu__header {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
-  background: linear-gradient(180deg, #1b65dc 0%, #2f82ee 50%, #1553c4 100%);
-  border-bottom: 2px solid #f97316;
-  color: var(--color-white);
-  flex-shrink: 0;
-}
-
-.xp-start-menu__avatar {
-  width: 32px;
-  height: 32px;
-  border-radius: 4px;
-  border: 2px solid rgba(255, 255, 255, 0.85);
-  background: #1e3a8a;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-heading);
-  font-size: 11px;
-  font-weight: 700;
-  color: #ffffff;
-}
-
-.xp-start-menu__title {
-  font-family: var(--font-heading);
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--color-white);
-  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.5);
-}
-
-.xp-start-menu__subtitle {
-  font-family: var(--font-body);
-  font-size: 12px;
-  color: #dbeafe;
-}
-
-.xp-start-menu__list {
-  list-style: none;
-  margin: 0;
-  padding: 6px;
-  background-color: #ffffff;
-  overflow-y: auto;
-}
-
-.xp-start-menu__item {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 10px;
-  border: none;
-  border-radius: 3px;
-  background: transparent;
-  color: var(--color-text);
-  font-family: var(--font-xp);
-  font-size: 14px;
-  font-weight: 600;
-  text-align: left;
-}
-
-.xp-start-menu__item:hover,
-.xp-start-menu__item:focus-visible {
-  background-color: #2f71cd;
-  color: var(--color-white);
-  outline: none;
-}
-
-.xp-start-menu__item img {
-  width: 26px;
-  height: 26px;
-  object-fit: contain;
-  image-rendering: pixelated;
-  flex-shrink: 0;
-}
-
-.xp-start-menu__footer {
-  padding: 7px 12px;
-  background: linear-gradient(180deg, #3f84ec 0%, #1d57c9 100%);
-  border-top: 1px solid #93c5fd;
-  color: #e0f2fe;
-  font-family: var(--font-body);
-  font-size: 12px;
-  text-align: right;
-  flex-shrink: 0;
-}
-
 /* Reusable XP WindowFrame */
 .xp-window-layer {
   position: fixed;
@@ -775,14 +645,6 @@ h6 {
   .xp-clock-btn {
     font-size: 13.5px;
     padding: 4px;
-  }
-
-  .xp-start-backdrop {
-    background: rgba(0, 0, 0, 0.28);
-  }
-
-  .xp-start-menu__item {
-    min-height: 48px;
   }
 
   .xp-window-layer {
