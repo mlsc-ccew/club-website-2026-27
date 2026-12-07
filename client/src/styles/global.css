@@ -19,6 +19,20 @@
   --icon-col-pitch: max(142px, 12.5vw);
   --icon-row-pitch: max(112px, 18.2vh);
   --icon-size: clamp(66px, min(7.4vw, 13.2vh), 132px);
+  /* Top-right MLSC logo placement & sizing */
+  --logo-top: 2vh;
+  --logo-right: 2vw;
+  --logo-height: clamp(64px, 11vh, 110px);
+  /* Shared z-index scale */
+  --z-wallpaper: 0;
+  --z-logo: 1;
+  --z-icons: 2;
+  --z-window: 25;
+  --z-taskbar: 40;
+  --z-start-backdrop: 50;
+  --z-start-menu: 55;
+  --z-balloon: 60;
+  --z-overlay: 9999;
 }
 
 html,
@@ -107,7 +121,7 @@ h6 {
   background-position: center center;
   background-repeat: no-repeat;
   image-rendering: pixelated;
-  z-index: 0;
+  z-index: var(--z-wallpaper);
   pointer-events: none;
 }
 
@@ -127,7 +141,7 @@ h6 {
   object-fit: fill;
   opacity: 0.5;
   pointer-events: none;
-  z-index: 9999;
+  z-index: var(--z-overlay);
 }
 
 /* Desktop icons: 2-column column-first CSS Grid (4 + 3), configured via CSS variables above */
@@ -141,7 +155,7 @@ h6 {
   grid-auto-columns: var(--icon-col-pitch);
   justify-items: center;
   align-items: start;
-  z-index: 2;
+  z-index: var(--z-icons);
 }
 
 .xp-desktop-icon {
@@ -235,7 +249,7 @@ h6 {
     #1b4fc0 100%
   );
   border: none;
-  z-index: 40;
+  z-index: var(--z-taskbar);
 }
 
 .xp-taskbar__left {
@@ -416,7 +430,7 @@ h6 {
   font-family: var(--font-body);
   font-size: 13px;
   line-height: 1.4;
-  z-index: 60;
+  z-index: var(--z-balloon);
 }
 
 .xp-balloon::after {
@@ -460,7 +474,7 @@ h6 {
   position: fixed;
   inset: 0;
   background: transparent;
-  z-index: 50;
+  z-index: var(--z-start-backdrop);
 }
 
 .xp-start-menu {
@@ -476,7 +490,7 @@ h6 {
   border-radius: 8px 8px 0 0;
   box-shadow: 4px 4px 14px rgba(0, 0, 0, 0.42);
   overflow: hidden;
-  z-index: 55;
+  z-index: var(--z-start-menu);
 }
 
 .xp-start-menu__header {
@@ -578,7 +592,7 @@ h6 {
   justify-content: center;
   padding: 20px;
   pointer-events: none;
-  z-index: 25;
+  z-index: var(--z-window);
 }
 
 .xp-window {
@@ -729,6 +743,9 @@ h6 {
     --icon-col-pitch: 100px;
     --icon-row-pitch: max(92px, 15.5dvh);
     --icon-size: 56px;
+    --logo-top: 10px;
+    --logo-right: 10px;
+    --logo-height: 48px;
   }
 
   .xp-desktop-icon {
@@ -814,6 +831,9 @@ h6 {
     --icon-col-pitch: 110px;
     --icon-row-pitch: 86px;
     --icon-size: 44px;
+    --logo-top: 10px;
+    --logo-right: 10px;
+    --logo-height: 38px;
   }
 
   .xp-icon-grid {

@@ -9,6 +9,7 @@ import {
   type WindowId,
 } from '../config/windows.config';
 import { DesktopIcon } from './DesktopIcon';
+import { Logo } from './Logo/Logo';
 import { ReferenceOverlay } from './ReferenceOverlay';
 import { StartMenu } from './StartMenu';
 import { Taskbar } from './Taskbar';
@@ -126,6 +127,8 @@ export function Desktop({
           />
         ))}
       </div>
+
+      <Logo />
 
       {children}
 
