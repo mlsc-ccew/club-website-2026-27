@@ -5,12 +5,14 @@ dotenv.config();
 
 const envSchema = z.object({
   PORT: z.coerce.number().int().positive().default(5000),
-  MONGODB_URI: z
-    .string({ required_error: 'MONGODB_URI is required' })
-    .trim()
-    .min(1, 'MONGODB_URI is required and cannot be empty'),
   CLIENT_URL: z.string().url().default('http://localhost:5173'),
   NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
+  SMTP_HOST: z.string().trim().optional().default(''),
+  SMTP_PORT: z.coerce.number().int().positive().default(587),
+  SMTP_USER: z.string().trim().optional().default(''),
+  SMTP_PASS: z.string().optional().default(''),
+  CONTACT_TO: z.string().trim().email().default('mlsc@cumminscollege.ac.in'),
+  CONTACT_FROM: z.string().trim().optional().default(''),
 });
 
 const parsed = envSchema.safeParse(process.env);

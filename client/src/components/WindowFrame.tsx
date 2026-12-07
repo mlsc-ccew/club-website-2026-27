@@ -11,13 +11,7 @@ interface WindowFrameProps {
 /**
  * Reusable Windows XP-style window frame for section windows and future dialogs.
  */
-export function WindowFrame({
-  title,
-  icon,
-  onClose,
-  onMinimize,
-  children,
-}: WindowFrameProps) {
+export function WindowFrame({ title, icon, onClose, onMinimize, children }: WindowFrameProps) {
   const [isMaximized, setIsMaximized] = useState(false);
 
   useEffect(() => {

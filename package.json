@@ -8,8 +8,7 @@
     "dev": "concurrently -n client,server -c cyan,green \"npm run dev:client\" \"npm run dev:server\"",
     "dev:client": "npm --prefix client run dev",
     "dev:server": "npm --prefix server run dev",
-    "build": "npm --prefix client run build && npm --prefix server run build",
-    "seed": "npm --prefix server run seed"
+    "build": "npm --prefix client run build && npm --prefix server run build"
   },
   "devDependencies": {
     "concurrently": "^9.1.2"

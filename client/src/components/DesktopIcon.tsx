@@ -13,9 +13,11 @@ interface DesktopIconProps {
   isSelected: boolean;
   buttonRef?: Ref<HTMLButtonElement>;
   onSelect: (id: DesktopWindowConfig['id']) => void;
-  onOpen: (route: DesktopWindowConfig['route']) => void;
+  onOpen: (item: DesktopWindowConfig) => void;
   onKeyDown: (event: KeyboardEvent<HTMLButtonElement>) => void;
 }
+
+const TOUCH_OPEN_DELAY_MS = 150;
 
 export function DesktopIcon({
   item,
@@ -44,14 +46,14 @@ export function DesktopIcon({
     event.stopPropagation();
 
     if (lastPointerTypeRef.current === 'touch') {
-      // Touch: briefly show XP selection highlight (~150ms) then navigate
+      // Briefly show XP selection highlight before opening on single touch tap
       onSelect(item.id);
       if (tapTimerRef.current !== undefined) {
         window.clearTimeout(tapTimerRef.current);
       }
       tapTimerRef.current = window.setTimeout(() => {
-        onOpen(item.route);
-      }, 150);
+        onOpen(item);
+      }, TOUCH_OPEN_DELAY_MS);
       return;
     }
 
@@ -61,7 +63,7 @@ export function DesktopIcon({
   const handleDoubleClick = (event: MouseEvent<HTMLButtonElement>) => {
     event.stopPropagation();
     if (lastPointerTypeRef.current === 'touch') return;
-    onOpen(item.route);
+    onOpen(item);
   };
 
   return (
@@ -79,12 +81,7 @@ export function DesktopIcon({
       onContextMenu={(e) => e.preventDefault()}
     >
       <span className="xp-desktop-icon__art">
-        <img
-          src={item.iconSrc}
-          alt=""
-          className="xp-desktop-icon__img"
-          draggable={false}
-        />
+        <img src={item.iconSrc} alt="" className="xp-desktop-icon__img" draggable={false} />
       </span>
       <span className="xp-desktop-icon__label">{item.label}</span>
     </button>

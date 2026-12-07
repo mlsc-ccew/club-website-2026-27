@@ -1,5 +1,5 @@
 import axios from 'axios';
-import type { ContactPayload, ContactResponse, EventItem, HealthResponse } from '../types/api';
+import type { ContactPayload, ContactResponse, HealthResponse } from '../types';
 
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || '/api',
@@ -14,13 +14,21 @@ export async function getHealth(): Promise<HealthResponse> {
 }
 
 export async function sendContactMessage(payload: ContactPayload): Promise<ContactResponse> {
-  const { data } = await api.post<ContactResponse>('/contact', payload);
-  return data;
-}
-
-export async function getEvents(): Promise<EventItem[]> {
-  const { data } = await api.get<{ success: boolean; data: EventItem[] }>('/events');
-  return data.data;
+  try {
+    const { data } = await api.post<ContactResponse>('/contact', payload);
+    return data;
+  } catch (error) {
+    if (axios.isAxiosError(error)) {
+      const serverMessage = (error.response?.data as { message?: string } | undefined)?.message;
+      if (serverMessage) {
+        throw new Error(serverMessage);
+      }
+      if (!error.response) {
+        throw new Error('Unable to reach the contact server right now. Please try again later.');
+      }
+    }
+    throw new Error('Failed to send contact message.');
+  }
 }
 
 export default api;

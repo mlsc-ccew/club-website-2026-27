@@ -1,10 +1,14 @@
 import type { NextFunction, Request, Response } from 'express';
-import mongoose from 'mongoose';
 import { ZodError } from 'zod';
 import { env } from '../config/env';
 import { AppError } from '../utils/AppError';
 
-export function errorHandler(err: unknown, _req: Request, res: Response, _next: NextFunction): void {
+export function errorHandler(
+  err: unknown,
+  _req: Request,
+  res: Response,
+  _next: NextFunction,
+): void {
   if (err instanceof ZodError) {
     const message = err.issues
       .map((issue) => `${issue.path.join('.') || 'body'}: ${issue.message}`)
@@ -13,16 +17,8 @@ export function errorHandler(err: unknown, _req: Request, res: Response, _next: 
     return;
   }
 
-  if (err instanceof mongoose.Error.ValidationError) {
-    const message = Object.values(err.errors)
-      .map((e) => e.message)
-      .join('; ');
-    res.status(400).json({ success: false, message });
-    return;
-  }
-
-  if (err instanceof mongoose.Error.CastError) {
-    res.status(400).json({ success: false, message: `Invalid ${err.path}: ${err.value}` });
+  if (err instanceof SyntaxError && 'status' in err && err.status === 400) {
+    res.status(400).json({ success: false, message: 'Invalid JSON request body' });
     return;
   }
 
@@ -32,7 +28,8 @@ export function errorHandler(err: unknown, _req: Request, res: Response, _next: 
   }
 
   if (env.NODE_ENV !== 'test') {
-    console.error('Unhandled error:', err);
+    const safeError = err instanceof Error ? err.message : 'Unknown error';
+    console.error('Unhandled error:', safeError);
   }
 
   const message =

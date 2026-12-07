@@ -1,6 +1,13 @@
 import { type KeyboardEvent, type ReactNode, useCallback, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { DESKTOP_WINDOWS, type DesktopWindowConfig, type WindowId } from '../config/windows.config';
+import {
+  DESKTOP_GRID_ROWS,
+  DESKTOP_WINDOWS,
+  type DesktopWindowConfig,
+  LANDSCAPE_MOBILE_GRID_ROWS,
+  LANDSCAPE_MOBILE_MAX_HEIGHT,
+  type WindowId,
+} from '../config/windows.config';
 import { DesktopIcon } from './DesktopIcon';
 import { ReferenceOverlay } from './ReferenceOverlay';
 import { StartMenu } from './StartMenu';
@@ -11,6 +18,38 @@ interface DesktopProps {
   isWindowMinimized?: boolean;
   onRestoreWindow?: () => void;
   children?: ReactNode;
+}
+
+function getNextColumnGridIndex(
+  current: number,
+  key: string,
+  total: number,
+  rows: number,
+): number | null {
+  const col = Math.floor(current / rows);
+  const row = current % rows;
+  const colStart = col * rows;
+  const colLen = Math.min(rows, total - colStart);
+
+  if (key === 'ArrowDown') {
+    return colStart + ((row + 1) % colLen);
+  }
+  if (key === 'ArrowUp') {
+    return colStart + ((row - 1 + colLen) % colLen);
+  }
+
+  if (key === 'ArrowRight' || key === 'ArrowLeft') {
+    const dir = key === 'ArrowRight' ? 1 : -1;
+    const numCols = Math.ceil(total / rows);
+    for (let step = 1; step < numCols; step++) {
+      const nextCol = (col + dir * step + numCols) % numCols;
+      const candidate = nextCol * rows + row;
+      if (candidate < total) return candidate;
+    }
+    return null;
+  }
+
+  return null;
 }
 
 export function Desktop({
@@ -24,10 +63,14 @@ export function Desktop({
   const [startMenuOpen, setStartMenuOpen] = useState(false);
   const iconRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
-  const handleOpenRoute = useCallback(
-    (route: DesktopWindowConfig['route']) => {
+  const handleOpenWindow = useCallback(
+    (item: DesktopWindowConfig) => {
       setStartMenuOpen(false);
-      navigate(route);
+      if (item.route === '/') {
+        navigate('/', { state: { openHome: true } });
+        return;
+      }
+      navigate(item.route);
     },
     [navigate],
   );
@@ -39,19 +82,22 @@ export function Desktop({
 
   const handleIconKeyDown = (index: number, item: DesktopWindowConfig) => {
     return (event: KeyboardEvent<HTMLButtonElement>) => {
-      if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
+      const rows =
+        window.innerHeight <= LANDSCAPE_MOBILE_MAX_HEIGHT
+          ? LANDSCAPE_MOBILE_GRID_ROWS
+          : DESKTOP_GRID_ROWS;
+      const nextIndex = getNextColumnGridIndex(index, event.key, DESKTOP_WINDOWS.length, rows);
+
+      if (nextIndex !== null) {
         event.preventDefault();
-        const nextIndex = (index + 1) % DESKTOP_WINDOWS.length;
         setSelectedId(DESKTOP_WINDOWS[nextIndex].id);
         iconRefs.current[nextIndex]?.focus();
-      } else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
+        return;
+      }
+
+      if (event.key === 'Enter') {
         event.preventDefault();
-        const prevIndex = (index - 1 + DESKTOP_WINDOWS.length) % DESKTOP_WINDOWS.length;
-        setSelectedId(DESKTOP_WINDOWS[prevIndex].id);
-        iconRefs.current[prevIndex]?.focus();
-      } else if (event.key === 'Enter') {
-        event.preventDefault();
-        handleOpenRoute(item.route);
+        handleOpenWindow(item);
       } else if (event.key === 'Escape') {
         setSelectedId(null);
       }
@@ -75,7 +121,7 @@ export function Desktop({
               setSelectedId(id);
               setStartMenuOpen(false);
             }}
-            onOpen={handleOpenRoute}
+            onOpen={handleOpenWindow}
             onKeyDown={handleIconKeyDown(index, item)}
           />
         ))}
@@ -86,7 +132,7 @@ export function Desktop({
       <StartMenu
         isOpen={startMenuOpen}
         onClose={() => setStartMenuOpen(false)}
-        onSelectRoute={handleOpenRoute}
+        onSelectWindow={handleOpenWindow}
       />
 
       <Taskbar

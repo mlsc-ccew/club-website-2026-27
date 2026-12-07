@@ -1,12 +1,12 @@
 # MLSC Website — Cummins College of Engineering for Women, Pune
 
-Official club website for the **Microsoft Learn Student Club (MLSC), CCEW Pune**, built as a MERN + TypeScript monorepo. This repository currently contains the initial project scaffold (the retro Windows XP desktop UI will be layered onto this foundation in upcoming milestones).
+Official club website for the **Microsoft Learn Student Club (MLSC), CCEW Pune**, featuring a retro Windows XP desktop frontend and a lightweight Express API for contact form email delivery.
 
 ## Tech Stack
 
-- **Frontend:** React, Vite, TypeScript, React Router, Axios
-- **Backend:** Node.js, Express, TypeScript, Zod, Helmet, Morgan, CORS, express-rate-limit
-- **Database:** MongoDB with Mongoose (local MongoDB or MongoDB Atlas)
+- **Frontend:** React, Vite, TypeScript, React Router, Axios (plain CSS, no database)
+- **Backend:** Node.js, Express, TypeScript, Nodemailer (SMTP), Zod, Helmet, Morgan, CORS, express-rate-limit
+- **Database:** None (club content lives in typed static TypeScript files under `client/src/data/`)
 - **Tooling:** ESLint, Prettier, `concurrently`, `tsx`
 
 ## Folder Structure
@@ -14,32 +14,34 @@ Official club website for the **Microsoft Learn Student Club (MLSC), CCEW Pune**
 ```text
 mlsc-website/
 ├── client/                      # React + Vite + TS frontend
-│   ├── public/
+│   ├── public/                  # Dev-only reference.jpg for ?overlay=1
 │   ├── src/
-│   │   ├── assets/              # Pixel icons & wallpaper (future)
-│   │   ├── components/          # Reusable UI components (future)
-│   │   ├── pages/               # Section pages (Home, Events, Achievements, About, Contact)
-│   │   ├── hooks/               # Custom React hooks
-│   │   ├── services/            # Axios instance & typed API helpers (api.ts)
-│   │   ├── styles/              # Global CSS variables & resets (global.css)
+│   │   ├── assets/              # Pixel icons, wallpaper, cursors
+│   │   ├── components/          # Desktop, DesktopIcon, Taskbar, StartMenu, Clock, WindowFrame
+│   │   ├── config/              # windows.config.ts (desktop icon & route registry)
+│   │   ├── data/                # Static typed data (events.ts, reviews.ts, team.ts, achievements.ts)
+│   │   ├── hooks/
+│   │   ├── pages/               # SectionPage.tsx, NotFound.tsx
+│   │   ├── services/            # api.ts (getHealth, sendContactMessage)
+│   │   ├── styles/              # global.css
 │   │   ├── types/               # Shared frontend TypeScript types
-│   │   ├── App.tsx              # Router & placeholder views
-│   │   └── main.tsx             # React entry point
+│   │   ├── App.tsx
+│   │   └── main.tsx
 │   ├── .env.example
 │   ├── index.html
 │   ├── vite.config.ts
 │   ├── tsconfig.json
 │   └── package.json
-├── server/                      # Express + TS backend
+├── server/                      # Minimal Express + TS backend (health + contact email)
 │   ├── src/
-│   │   ├── config/              # db.ts (Mongoose connection), env.ts (Zod env validation)
-│   │   ├── controllers/         # Route handlers
+│   │   ├── config/              # env.ts (Zod env validation)
+│   │   ├── controllers/         # healthController.ts, contactController.ts
 │   │   ├── middleware/          # errorHandler.ts, notFound.ts, rateLimiter.ts
-│   │   ├── models/              # Mongoose schemas & models
-│   │   ├── routes/              # Express routers
-│   │   ├── utils/               # asyncHandler.ts, seed.ts
+│   │   ├── routes/              # healthRoutes.ts, contactRoutes.ts, index.ts
+│   │   ├── services/            # mailer.ts (Nodemailer SMTP transport)
+│   │   ├── utils/               # AppError.ts, asyncHandler.ts
 │   │   ├── app.ts               # Express app configuration
-│   │   └── server.ts            # DB connection + HTTP server startup
+│   │   └── server.ts            # HTTP server startup
 │   ├── .env.example
 │   ├── tsconfig.json
 │   └── package.json
@@ -52,7 +54,6 @@ mlsc-website/
 ## Prerequisites
 
 - **Node.js** v18+ and **npm**
-- **MongoDB** (either a local `mongod` instance running on `mongodb://127.0.0.1:27017` or a MongoDB Atlas connection string)
 
 ## Setup & Running Locally
 
@@ -76,23 +77,31 @@ mlsc-website/
    cp server/.env.example server/.env
    ```
 
-   Update `server/.env` if you are using MongoDB Atlas (`MONGODB_URI=...`).
+   Fill in your SMTP credentials in `server/.env` if you want `POST /api/contact` to send emails:
 
-3. **Seed sample data (optional):**
+   | Variable | Description | Default / Example |
+   | --- | --- | --- |
+   | `PORT` | Backend HTTP port | `5000` |
+   | `CLIENT_URL` | Allowed CORS origin | `http://localhost:5173` |
+   | `NODE_ENV` | Runtime mode | `development` |
+   | `SMTP_HOST` | SMTP server host | e.g. `smtp.gmail.com` or `smtp.office365.com` |
+   | `SMTP_PORT` | SMTP port (`465` uses TLS, `587` uses STARTTLS) | `587` |
+   | `SMTP_USER` | SMTP login username / email | `your-smtp-user` |
+   | `SMTP_PASS` | SMTP password or app password | `your-smtp-app-password` |
+   | `CONTACT_TO` | Club inbox receiving contact submissions | `mlsc@cumminscollege.ac.in` |
+   | `CONTACT_FROM` | Sender header (falls back to `SMTP_USER` if empty) | `"MLSC Website <noreply@example.com>"` |
 
-   ```bash
-   npm run seed
-   ```
+   *(If SMTP credentials are omitted in development, the server logs a warning and starts normally; `POST /api/contact` responds with `503` until configured. All content pages work even with the backend stopped.)*
 
-4. **Start development servers (client on `:5173`, server on `:5000`):**
+3. **Start development servers (client on `:5173`, server on `:5000`):**
 
    ```bash
    npm run dev
    ```
 
-   Open [http://localhost:5173](http://localhost:5173) — the Home page will check `/api/health` and show `Backend: connected` when the API is reachable.
+   To run only the frontend: `npm run dev:client`.
 
-5. **Build for production:**
+4. **Build for production:**
 
    ```bash
    npm run build
@@ -116,13 +125,20 @@ Example response:
 {
   "status": "ok",
   "uptime": 12.34,
-  "timestamp": "2026-12-07T09:15:00.000Z"
+  "timestamp": "2026-12-07T15:30:00.000Z"
 }
 ```
 
 ### `POST /api/contact`
 
-Submit a contact message (rate-limited to 5 requests per 15 minutes per IP).
+Validates the contact payload and emails it to `CONTACT_TO` via Nodemailer (rate-limited to 5 requests per 15 minutes per IP; includes an optional hidden `website` honeypot field that silently returns `201` if filled).
+
+Allowed `subject` values:
+- `General Inquiry`
+- `Event / Workshop`
+- `Sponsorship / Collaboration`
+- `Membership`
+- `Feedback`
 
 ```bash
 curl -X POST http://localhost:5000/api/contact \
@@ -130,51 +146,35 @@ curl -X POST http://localhost:5000/api/contact \
   -d '{
     "name": "Aditi Sharma",
     "email": "aditi@example.com",
-    "subject": "Workshop Query",
-    "message": "When is the next Azure session?"
+    "subject": "Event / Workshop",
+    "message": "When is the next Azure workshop scheduled?"
   }'
 ```
 
-### `GET /api/events`
+Example response (`201 Created`):
 
-Returns all events sorted by date descending.
-
-```bash
-curl http://localhost:5000/api/events
+```json
+{
+  "success": true
+}
 ```
 
-### `GET /api/reviews`
+## How to Add an Event, Review, Team Member, or Achievement
 
-Returns all reviews ordered by `order` ascending.
+All club content is stored as typed TypeScript arrays in `client/src/data/`:
 
-```bash
-curl http://localhost:5000/api/reviews
-```
+- **Events:** Edit `client/src/data/events.ts` (`EVENTS_DATA`) — add an `EventItem` with `{ id, title, description, date, type: 'past' | 'upcoming', coverImage?, media? }`.
+- **Reviews:** Edit `client/src/data/reviews.ts` (`REVIEWS_DATA`) — add a `ReviewItem` with `{ id, author, role, text }`.
+- **Team Members:** Edit `client/src/data/team.ts` (`TEAM_DATA`) — add a `TeamMember` with `{ id, name, role, team, photoUrl?, qa: [{ question, answer }] }`.
+- **Achievements:** Edit `client/src/data/achievements.ts` (`ACHIEVEMENTS_DATA`) — add an `AchievementItem` with `{ id, title, description, date, image? }`.
 
-### `GET /api/team`
+Type definitions for all entries live in `client/src/types/content.ts`.
 
-Returns all team members.
-
-```bash
-curl http://localhost:5000/api/team
-```
-
-## How to Add a New API Route
-
-1. **Model (`server/src/models/`):** Create a Mongoose schema and export the model if the route persists data.
-2. **Controller (`server/src/controllers/`):** Export controller functions wrapped in `asyncHandler` from `../utils/asyncHandler`. Validate inputs with `zod` where applicable.
-3. **Router (`server/src/routes/`):** Create an Express `Router`, map HTTP methods/paths to controller functions, and export it.
-4. **Mount (`server/src/routes/index.ts` or `server/src/app.ts`):** Register the router under `/api/<resource>`.
-
-## How to Add a New Page / Desktop Window
+## How to Add a New Desktop Window
 
 1. **Asset (`client/src/assets/`):** Place the transparent PNG icon (e.g., `icon-gallery.png`) in `client/src/assets/`.
-2. **Config (`client/src/config/windows.config.ts`):** Import the icon, add its id to `WindowId`, and append `{ id, label, route, iconSrc, windowTitle, placeholderBody }` to `DESKTOP_WINDOWS`. This automatically registers the icon on the desktop and in the Start menu.
-3. **Page Component (`client/src/pages/`):** Create a `.tsx` component (e.g., `Gallery.tsx`) wrapped in `DesktopWindowLayout`.
-4. **Route (`client/src/App.tsx`):** Add `<Route path="/gallery" element={<Gallery />} />` inside `<Routes>` above the `*` catch-all route.
-5. **API Helper (`client/src/services/api.ts`):** If the page fetches backend data, add a typed function using the shared `api` Axios instance.
+2. **Config (`client/src/config/windows.config.ts`):** Import the icon, add its id to `WindowId`, and append `{ id, label, route, iconSrc, windowTitle, placeholderBody }` to `DESKTOP_WINDOWS`. This automatically registers the icon on the desktop, in the Start menu, and in `client/src/App.tsx`.
 
 ## Alignment Helper (`?overlay=1`)
 
-During development (`npm run dev`), visit `http://localhost:5173/?overlay=1` to overlay `client/public/reference.jpg` at 50% opacity (`pointer-events: none; object-fit: fill`) across the viewport to compare icon, label, and taskbar alignment.
-
+During development (`npm run dev`), visit `http://localhost:5173/?overlay=1` to overlay `client/public/reference.jpg` at 50% opacity (`pointer-events: none; object-fit: fill`) across the viewport to compare alignment.

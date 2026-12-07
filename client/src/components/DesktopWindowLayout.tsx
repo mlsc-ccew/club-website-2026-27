@@ -11,7 +11,7 @@ interface DesktopWindowLayoutProps {
 
 /**
  * Shared layout for routed sections: renders the desktop behind an XP WindowFrame
- * with minimize, restore (via taskbar), maximize, and close (returns to "/").
+ * with minimize, restore (via taskbar), maximize, and close (returns to clean desktop "/").
  */
 export function DesktopWindowLayout({ config, children }: DesktopWindowLayoutProps) {
   const navigate = useNavigate();
@@ -19,10 +19,10 @@ export function DesktopWindowLayout({ config, children }: DesktopWindowLayoutPro
 
   useEffect(() => {
     setIsMinimized(false);
-  }, [config.route]);
+  }, [config.id]);
 
   const handleClose = () => {
-    navigate('/');
+    navigate('/', { replace: true, state: null });
   };
 
   return (

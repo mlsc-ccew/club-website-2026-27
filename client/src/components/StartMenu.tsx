@@ -4,10 +4,10 @@ import { DESKTOP_WINDOWS, type DesktopWindowConfig } from '../config/windows.con
 interface StartMenuProps {
   isOpen: boolean;
   onClose: () => void;
-  onSelectRoute: (route: DesktopWindowConfig['route']) => void;
+  onSelectWindow: (item: DesktopWindowConfig) => void;
 }
 
-export function StartMenu({ isOpen, onClose, onSelectRoute }: StartMenuProps) {
+export function StartMenu({ isOpen, onClose, onSelectWindow }: StartMenuProps) {
   const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -67,7 +67,7 @@ export function StartMenu({ isOpen, onClose, onSelectRoute }: StartMenuProps) {
                 className="xp-start-menu__item"
                 onClick={() => {
                   onClose();
-                  onSelectRoute(item.route);
+                  onSelectWindow(item);
                 }}
               >
                 <img src={item.iconSrc} alt="" draggable={false} />

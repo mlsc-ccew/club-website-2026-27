@@ -3,8 +3,11 @@ import iconAchievements from '../assets/icon-achievements.png';
 import iconContact from '../assets/icon-contact.png';
 import iconEvents from '../assets/icon-events.png';
 import iconHome from '../assets/icon-home.png';
+import iconReviews from '../assets/icon-reviews.png';
+import iconTeam from '../assets/icon-team.png';
 
-export type WindowId = 'home' | 'events' | 'achievements' | 'about' | 'contact';
+export type WindowId =
+  'home' | 'events' | 'achievements' | 'about' | 'contact' | 'team' | 'reviews';
 
 export interface DesktopWindowConfig {
   id: WindowId;
@@ -15,15 +18,18 @@ export interface DesktopWindowConfig {
   placeholderBody: string;
 }
 
+export const DESKTOP_GRID_ROWS = 4;
+export const LANDSCAPE_MOBILE_GRID_ROWS = 3;
+export const LANDSCAPE_MOBILE_MAX_HEIGHT = 520;
+
 /**
- * Central configuration for desktop icons, Start menu items, and window routes.
- * Add a new section by appending one object here and registering its route in App.tsx.
+ * Single source of truth for desktop icons, Start menu entries, and window routes.
  */
 export const DESKTOP_WINDOWS: DesktopWindowConfig[] = [
   {
     id: 'home',
     label: 'Home',
-    route: '/home',
+    route: '/',
     iconSrc: iconHome,
     windowTitle: 'Home',
     placeholderBody: 'Coming soon',
@@ -58,6 +64,22 @@ export const DESKTOP_WINDOWS: DesktopWindowConfig[] = [
     route: '/contact',
     iconSrc: iconContact,
     windowTitle: 'Contact Us',
+    placeholderBody: 'Coming soon',
+  },
+  {
+    id: 'team',
+    label: 'Meet the Team',
+    route: '/team',
+    iconSrc: iconTeam,
+    windowTitle: 'Meet the Team',
+    placeholderBody: 'Coming soon',
+  },
+  {
+    id: 'reviews',
+    label: 'Reviews',
+    route: '/reviews',
+    iconSrc: iconReviews,
+    windowTitle: 'Reviews',
     placeholderBody: 'Coming soon',
   },
 ];

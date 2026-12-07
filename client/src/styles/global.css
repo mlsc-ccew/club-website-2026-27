@@ -13,6 +13,12 @@
   /* Uniform 16:9 scale factor (1px at 1600x900); shrinks proportionally on shorter browser tabs */
   --s: min(calc(100vw / 1600), calc(100dvh / 900));
   --taskbar-height: clamp(44px, calc(78 * var(--s)), 92px);
+  /* 2-column column-first desktop icon grid layout variables */
+  --icons-left: 1.5vw;
+  --icons-top: 3vh;
+  --icon-col-pitch: max(142px, 12.5vw);
+  --icon-row-pitch: max(112px, 18.2vh);
+  --icon-size: clamp(66px, min(7.4vw, 13.2vh), 132px);
 }
 
 html,
@@ -20,9 +26,11 @@ body,
 #root {
   margin: 0;
   padding: 0;
+  border: 0;
   width: 100%;
   height: 100%;
   overflow: hidden;
+  scrollbar-gutter: auto;
 }
 
 body {
@@ -63,13 +71,17 @@ h6 {
   html,
   body,
   #root {
-    cursor: url('../assets/cursors/xp-arrow.svg') 2 2, auto;
+    cursor:
+      url('../assets/cursors/xp-arrow.svg') 2 2,
+      auto;
   }
 
   button,
   a,
   [role='button'] {
-    cursor: url('../assets/cursors/xp-pointer.svg') 6 2, pointer;
+    cursor:
+      url('../assets/cursors/xp-pointer.svg') 6 2,
+      pointer;
   }
 }
 
@@ -80,7 +92,7 @@ h6 {
 /* Desktop container & unmodified wallpaper */
 .xp-desktop {
   position: relative;
-  width: 100vw;
+  width: 100%;
   height: 100vh;
   height: 100dvh;
   overflow: hidden;
@@ -88,7 +100,7 @@ h6 {
 }
 
 .xp-wallpaper {
-  position: absolute;
+  position: fixed;
   inset: 0;
   background-image: url('../assets/wallpaper-landscape.jpg');
   background-size: cover;
@@ -118,16 +130,17 @@ h6 {
   z-index: 9999;
 }
 
-/* Desktop icons: centered on x = 6.0vw at 16:9, scaled uniformly by --s with clean vertical breathing room */
+/* Desktop icons: 2-column column-first CSS Grid (4 + 3), configured via CSS variables above */
 .xp-icon-grid {
   position: absolute;
-  top: max(1.6dvh, env(safe-area-inset-top));
-  left: max(calc(12 * var(--s)), env(safe-area-inset-left));
-  width: max(108px, calc(168 * var(--s)));
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: clamp(10px, 1.6dvh, 16px);
+  top: max(var(--icons-top), env(safe-area-inset-top));
+  left: max(var(--icons-left), env(safe-area-inset-left));
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(4, var(--icon-row-pitch));
+  grid-auto-columns: var(--icon-col-pitch);
+  justify-items: center;
+  align-items: start;
   z-index: 2;
 }
 
@@ -137,7 +150,9 @@ h6 {
   align-items: center;
   justify-content: flex-start;
   width: 100%;
-  padding: 3px 4px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 2px;
   border: 1px solid transparent;
   border-radius: 2px;
   background: transparent;
@@ -161,21 +176,21 @@ h6 {
   outline-offset: 1px;
 }
 
-/* Wrapper trims excess transparent padding from the 1024px source PNGs without altering files */
+/* Equal square box for every desktop icon image */
 .xp-desktop-icon__art {
-  width: max(54px, calc(86 * var(--s)));
-  height: max(45px, calc(70 * var(--s)));
+  width: var(--icon-size);
+  height: var(--icon-size);
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
   flex-shrink: 0;
   pointer-events: none;
 }
 
 .xp-desktop-icon__img {
-  width: 152%;
-  height: auto;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
   display: block;
   image-rendering: pixelated;
   pointer-events: none;
@@ -709,26 +724,16 @@ h6 {
 @media (max-width: 600px) {
   :root {
     --taskbar-height: 42px;
-  }
-
-  .xp-icon-grid {
-    top: calc(12px + env(safe-area-inset-top));
-    left: calc(8px + env(safe-area-inset-left));
-    width: 86px;
-    gap: 0;
+    --icons-left: calc(8px + env(safe-area-inset-left));
+    --icons-top: calc(12px + env(safe-area-inset-top));
+    --icon-col-pitch: 100px;
+    --icon-row-pitch: max(92px, 15.5dvh);
+    --icon-size: 56px;
   }
 
   .xp-desktop-icon {
-    width: 86px;
-    min-width: 44px;
     min-height: 70px;
-    height: 78px;
-    padding: 2px;
-  }
-
-  .xp-desktop-icon__art {
-    width: 46px;
-    height: 42px;
+    padding: 2px 1px;
   }
 
   .xp-desktop-icon__label {
@@ -804,28 +809,20 @@ h6 {
 @media (max-height: 520px) {
   :root {
     --taskbar-height: 42px;
+    --icons-left: calc(12px + env(safe-area-inset-left));
+    --icons-top: calc(10px + env(safe-area-inset-top));
+    --icon-col-pitch: 110px;
+    --icon-row-pitch: 86px;
+    --icon-size: 44px;
   }
 
   .xp-icon-grid {
-    top: calc(10px + env(safe-area-inset-top));
-    left: calc(10px + env(safe-area-inset-left));
-    width: auto;
-    display: grid;
-    grid-template-columns: repeat(2, 86px);
-    grid-auto-rows: 70px;
-    gap: 4px 8px;
+    grid-template-rows: repeat(3, var(--icon-row-pitch));
   }
 
   .xp-desktop-icon {
-    width: 86px;
-    height: 70px;
     min-height: 66px;
     padding: 2px;
-  }
-
-  .xp-desktop-icon__art {
-    width: 38px;
-    height: 36px;
   }
 
   .xp-desktop-icon__label {
