@@ -11,6 +11,7 @@ import {
 import { DesktopIcon } from './DesktopIcon';
 import { Logo } from './Logo/Logo';
 import { ReferenceOverlay } from './ReferenceOverlay';
+import { ReviewsWindow } from './Reviews/ReviewsWindow';
 import { Scene } from './Scene/Scene';
 import { StartMenu } from './StartMenu';
 import { Taskbar } from './Taskbar';
@@ -63,11 +64,19 @@ export function Desktop({
   const navigate = useNavigate();
   const [selectedId, setSelectedId] = useState<WindowId | null>(null);
   const [startMenuOpen, setStartMenuOpen] = useState(false);
+  const [isReviewsOpen, setIsReviewsOpen] = useState(false);
+  const [isReviewsMinimized, setIsReviewsMinimized] = useState(false);
   const iconRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const reviewsWindowConfig = DESKTOP_WINDOWS.find((item) => item.id === 'reviews');
 
   const handleOpenWindow = useCallback(
     (item: DesktopWindowConfig) => {
       setStartMenuOpen(false);
+      if (item.id === 'reviews') {
+        setIsReviewsOpen(true);
+        setIsReviewsMinimized(false);
+        return;
+      }
       if (item.route === '/') {
         navigate('/', { state: { openHome: true } });
         return;
@@ -133,6 +142,17 @@ export function Desktop({
 
       {children}
 
+      {isReviewsOpen && (
+        <ReviewsWindow
+          isMinimized={isReviewsMinimized}
+          onClose={() => {
+            setIsReviewsOpen(false);
+            setIsReviewsMinimized(false);
+          }}
+          onMinimize={() => setIsReviewsMinimized(true)}
+        />
+      )}
+
       <StartMenu
         isOpen={startMenuOpen}
         onClose={() => setStartMenuOpen(false)}
@@ -142,9 +162,11 @@ export function Desktop({
       <Taskbar
         startMenuOpen={startMenuOpen}
         onToggleStartMenu={() => setStartMenuOpen((prev) => !prev)}
-        activeWindow={activeWindow}
-        isMinimized={isWindowMinimized}
-        onRestoreWindow={onRestoreWindow}
+        activeWindow={isReviewsOpen ? reviewsWindowConfig : activeWindow}
+        isMinimized={isReviewsOpen ? isReviewsMinimized : isWindowMinimized}
+        onRestoreWindow={
+          isReviewsOpen ? () => setIsReviewsMinimized((prev) => !prev) : onRestoreWindow
+        }
       />
 
       <ReferenceOverlay />
