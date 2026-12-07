@@ -1,0 +1,98 @@
+.xp-scene {
+  position: fixed;
+  inset: 0;
+  background-color: #2b6ee6;
+  pointer-events: none;
+  overflow: hidden;
+  --cloud-start-x: -30vw;
+  --cloud-end-x: 100vw;
+}
+
+.xp-scene__layers {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+.xp-scene.is-ready .xp-scene__layers {
+  opacity: 1;
+}
+
+.xp-scene-sky,
+.xp-scene-hills {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+}
+
+.xp-scene-sky {
+  background-image: url('../../assets/scene/sky-landscape.jpg');
+  z-index: var(--z-sky);
+}
+
+.xp-scene-clouds {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-clouds);
+  overflow: hidden;
+}
+
+.xp-scene-hills {
+  background-image: url('../../assets/scene/hills-landscape.png');
+  z-index: var(--z-hills);
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .xp-scene-sky,
+  .xp-scene-hills {
+    background-position: 30% bottom;
+  }
+}
+
+@media (max-width: 600px) {
+  .xp-scene {
+    --cloud-start-x: -46vw;
+    --cloud-end-x: 104vw;
+  }
+}
+
+/* Clouds drift continuously from left to right on GPU transform; height follows sprite aspect ratio */
+.xp-cloud {
+  position: absolute;
+  left: 0;
+  height: auto;
+  display: block;
+  image-rendering: pixelated;
+  will-change: transform;
+  transform: translate3d(var(--cloud-start-x), 0, 0);
+  animation: xp-cloud-drift var(--cloud-duration, 120s) linear var(--cloud-delay, 0s) infinite;
+}
+
+@keyframes xp-cloud-drift {
+  0% {
+    transform: translate3d(var(--cloud-start-x), 0, 0);
+  }
+  100% {
+    transform: translate3d(var(--cloud-end-x), 0, 0);
+  }
+}
+
+/* Pause animations when browser tab is hidden */
+.xp-scene.is-paused .xp-cloud {
+  animation-play-state: paused;
+}
+
+/* Reduced motion: keep clouds static at their spread delay positions */
+@media (prefers-reduced-motion: reduce) {
+  .xp-scene__layers {
+    transition: none;
+  }
+
+  .xp-cloud {
+    animation-play-state: paused !important;
+  }
+}

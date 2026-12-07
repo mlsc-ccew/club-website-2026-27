@@ -11,6 +11,7 @@ import {
 import { DesktopIcon } from './DesktopIcon';
 import { Logo } from './Logo/Logo';
 import { ReferenceOverlay } from './ReferenceOverlay';
+import { Scene } from './Scene/Scene';
 import { StartMenu } from './StartMenu';
 import { Taskbar } from './Taskbar';
 
@@ -107,7 +108,7 @@ export function Desktop({
 
   return (
     <main className="xp-desktop" onClick={handleDesktopClick}>
-      <div className="xp-wallpaper" aria-hidden="true" />
+      <Scene />
 
       <div className="xp-icon-grid" role="region" aria-label="Desktop icons">
         {DESKTOP_WINDOWS.map((item, index) => (
