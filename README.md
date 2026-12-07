@@ -166,8 +166,15 @@ curl http://localhost:5000/api/team
 3. **Router (`server/src/routes/`):** Create an Express `Router`, map HTTP methods/paths to controller functions, and export it.
 4. **Mount (`server/src/routes/index.ts` or `server/src/app.ts`):** Register the router under `/api/<resource>`.
 
-## How to Add a New Page
+## How to Add a New Page / Desktop Window
 
-1. **Page Component (`client/src/pages/`):** Create a new `.tsx` page component (e.g. `Gallery.tsx`).
-2. **Route (`client/src/App.tsx`):** Import the page and add a `<Route path="/gallery" element={<Gallery />} />` inside `<Routes>` above the `*` catch-all route.
-3. **API Helper (`client/src/services/api.ts`):** If the page fetches backend data, add a typed function using the shared `api` Axios instance.
+1. **Asset (`client/src/assets/`):** Place the transparent PNG icon (e.g., `icon-gallery.png`) in `client/src/assets/`.
+2. **Config (`client/src/config/windows.config.ts`):** Import the icon, add its id to `WindowId`, and append `{ id, label, route, iconSrc, windowTitle, placeholderBody }` to `DESKTOP_WINDOWS`. This automatically registers the icon on the desktop and in the Start menu.
+3. **Page Component (`client/src/pages/`):** Create a `.tsx` component (e.g., `Gallery.tsx`) wrapped in `DesktopWindowLayout`.
+4. **Route (`client/src/App.tsx`):** Add `<Route path="/gallery" element={<Gallery />} />` inside `<Routes>` above the `*` catch-all route.
+5. **API Helper (`client/src/services/api.ts`):** If the page fetches backend data, add a typed function using the shared `api` Axios instance.
+
+## Alignment Helper (`?overlay=1`)
+
+During development (`npm run dev`), visit `http://localhost:5173/?overlay=1` to overlay `client/public/reference.jpg` at 50% opacity (`pointer-events: none; object-fit: fill`) across the viewport to compare icon, label, and taskbar alignment.
+
