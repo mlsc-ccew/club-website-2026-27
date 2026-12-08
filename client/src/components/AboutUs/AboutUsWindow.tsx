@@ -22,6 +22,7 @@ import {
   PaintAppIcon,
   PaintToolIcon,
   type PaintToolId,
+  RocketMissionDoodle,
   SketchStarDoodle,
   SketchySvgDefs,
   SlashDividerDoodle,
@@ -42,7 +43,7 @@ interface AboutUsWindowProps {
 type MenuKey = 'file' | 'edit' | 'view' | 'image' | 'colors' | 'help';
 type SizeOption = 'small' | 'medium' | 'large';
 type PaletteMode = 'classic' | 'pastel';
-type SectionKey = 'vision' | 'what' | 'values' | 'footer';
+type SectionKey = 'mission' | 'vision' | 'what' | 'values' | 'footer';
 
 interface ToolMeta {
   id: PaintToolId;
@@ -191,12 +192,14 @@ export function AboutUsWindow({
   const [stageDone, setStageDone] = useState({
     header: false,
     who: false,
+    mission: false,
     vision: false,
     what: false,
     values: false,
     footer: false,
   });
   const [visibleSections, setVisibleSections] = useState<Record<SectionKey, boolean>>({
+    mission: false,
     vision: false,
     what: false,
     values: false,
@@ -216,6 +219,7 @@ export function AboutUsWindow({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const textInputRef = useRef<HTMLInputElement>(null);
 
+  const missionRef = useRef<HTMLElement>(null);
   const visionRef = useRef<HTMLElement>(null);
   const whatRef = useRef<HTMLElement>(null);
   const valuesRef = useRef<HTMLElement>(null);
@@ -337,6 +341,7 @@ export function AboutUsWindow({
     showAllDoodles ||
     (stageDone.header &&
       stageDone.who &&
+      stageDone.mission &&
       stageDone.vision &&
       stageDone.what &&
       stageDone.values &&
@@ -360,12 +365,14 @@ export function AboutUsWindow({
     setStageDone({
       header: false,
       who: false,
+      mission: false,
       vision: false,
       what: false,
       values: false,
       footer: false,
     });
     setVisibleSections({
+      mission: false,
       vision: false,
       what: false,
       values: false,
@@ -382,6 +389,7 @@ export function AboutUsWindow({
     setOpenMenu(null);
     setShowAllDoodles(true);
     setVisibleSections({
+      mission: true,
       vision: true,
       what: true,
       values: true,
@@ -390,6 +398,7 @@ export function AboutUsWindow({
     setStageDone({
       header: true,
       who: true,
+      mission: true,
       vision: true,
       what: true,
       values: true,
@@ -443,6 +452,7 @@ export function AboutUsWindow({
     if (!root || isMinimized) return;
 
     const entriesMap: { el: Element | null; key: SectionKey }[] = [
+      { el: missionRef.current, key: 'mission' },
       { el: visionRef.current, key: 'vision' },
       { el: whatRef.current, key: 'what' },
       { el: valuesRef.current, key: 'values' },
@@ -1575,10 +1585,10 @@ export function AboutUsWindow({
                     </div>
                   </section>
 
-                  {/* Subtle Wavy Blue Brush Divider: Who We Are -> Our Vision */}
+                  {/* Subtle Wavy Blue Brush Divider: Who We Are -> Our Mission */}
                   <div className="mlsc-about-wave-wrap">
                     <LiveSketchWrapper
-                      active={stageDone.who || visibleSections.vision || showAllDoodles}
+                      active={stageDone.who || visibleSections.mission || showAllDoodles}
                       showAll={showAllDoodles}
                       replayKey={animSeed}
                       durationMs={1200}
@@ -1586,6 +1596,71 @@ export function AboutUsWindow({
                       className="mlsc-about-sketch-block"
                     >
                       <WaveDividerDoodle className="mlsc-about-wave-svg" variant="wave-right" />
+                    </LiveSketchWrapper>
+                  </div>
+
+                  {/* 3. OUR MISSION */}
+                  <section ref={missionRef} className="mlsc-about-section">
+                    <div className="mlsc-about-split-row mlsc-about-split-row-reverse">
+                      <div className="mlsc-about-text-col">
+                        <div className="mlsc-about-heading-wrap">
+                          <div className="mlsc-about-heading-box">
+                            <LiveSketchWrapper
+                              active={visibleSections.mission || showAllDoodles}
+                              showAll={showAllDoodles}
+                              replayKey={animSeed}
+                              durationMs={1250}
+                              showPencil={false}
+                              className="mlsc-about-highlight-host"
+                            >
+                              <BrushHighlightDoodle className="mlsc-about-highlight-svg" />
+                            </LiveSketchWrapper>
+                            <h2 className="mlsc-about-section-heading">
+                              {aboutData.ourMission.heading}
+                            </h2>
+                          </div>
+                          <LiveSketchWrapper
+                            active={visibleSections.mission || showAllDoodles}
+                            showAll={showAllDoodles}
+                            replayKey={animSeed}
+                            durationMs={950}
+                            delayMs={350}
+                            showPencil={false}
+                          >
+                            <SparklesDoodle
+                              className="mlsc-about-heading-sparkles"
+                              variant="yellow"
+                            />
+                          </LiveSketchWrapper>
+                        </div>
+
+                        <p className="mlsc-about-body-text">{aboutData.ourMission.body}</p>
+                      </div>
+
+                      <LiveSketchWrapper
+                        active={visibleSections.mission || showAllDoodles}
+                        showAll={showAllDoodles}
+                        replayKey={animSeed}
+                        durationMs={2550}
+                        delayMs={250}
+                        onComplete={() => setStageDone((prev) => ({ ...prev, mission: true }))}
+                      >
+                        <RocketMissionDoodle className="mlsc-about-rocket-svg" />
+                      </LiveSketchWrapper>
+                    </div>
+                  </section>
+
+                  {/* Subtle Wavy Blue Brush Divider: Our Mission -> Our Vision */}
+                  <div className="mlsc-about-wave-wrap">
+                    <LiveSketchWrapper
+                      active={stageDone.mission || visibleSections.vision || showAllDoodles}
+                      showAll={showAllDoodles}
+                      replayKey={animSeed}
+                      durationMs={1200}
+                      showPencil={false}
+                      className="mlsc-about-sketch-block"
+                    >
+                      <WaveDividerDoodle className="mlsc-about-wave-svg" variant="wave-left" />
                     </LiveSketchWrapper>
                   </div>
 

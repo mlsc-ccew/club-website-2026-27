@@ -669,6 +669,101 @@ export function WaveDividerDoodle({
 }
 
 /**
+ * Hand-drawn sketchy MS Paint rocket doodle with flame puff and sparkles for Our Mission.
+ */
+export function RocketMissionDoodle({ className }: DoodleProps) {
+  return (
+    <svg viewBox="0 0 200 172" className={className} aria-hidden="true">
+      <g filter="url(#mlsc-sketchy)">
+        {/* Marker fills */}
+        <g data-sketch-fill="true" className="mlsc-about-marker-fill">
+          {/* Rocket body */}
+          <path
+            d="M148 26 C122 28, 90 48, 66 78 L88 112 C118 89, 142 58, 148 26 Z"
+            fill="#f1f5f9"
+          />
+          {/* Blue nose cone */}
+          <path d="M148 26 C135 28, 121 35, 110 45 L133 68 C142 54, 147 39, 148 26 Z" fill="#2563eb" />
+          {/* Left & bottom fins */}
+          <path d="M68 78 L42 74 L58 98 Z" fill="#3b82f6" />
+          <path d="M88 112 L106 132 L114 104 Z" fill="#3b82f6" />
+          {/* Porthole window */}
+          <path
+            d="M103 58 C110 58 115 63 115 70 C115 76 110 81 103 81 C97 81 92 76 92 70 C92 63 97 58 103 58 Z"
+            fill="#93c5fd"
+          />
+          {/* Exhaust flame */}
+          <path
+            d="M68 95 C52 104, 38 120, 32 138 C49 133, 66 121, 79 107 Z"
+            fill="#facc15"
+          />
+          <path
+            d="M69 99 C58 107, 49 117, 46 127 C57 123, 67 115, 75 106 Z"
+            fill="#fb923c"
+          />
+        </g>
+
+        {/* Sketchy rocket fuselage outline */}
+        <path
+          data-sketch-stroke="true"
+          d="M148 26 C122 28, 90 48, 66 78 Q77 95 88 112 C118 89, 142 58, 148 26 Z"
+          fill="none"
+          stroke="#0f172a"
+          strokeWidth="3.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        {/* Nose cone seam + porthole */}
+        <path
+          data-sketch-stroke="true"
+          d="M110 45 Q122 57 133 68"
+          fill="none"
+          stroke="#0f172a"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+        />
+        <path
+          data-sketch-stroke="true"
+          d="M103 58 C110 58 115 63 115 70 C115 76 110 81 103 81 C97 81 92 76 92 70 C92 63 97 58 103 58 Z"
+          fill="none"
+          stroke="#0f172a"
+          strokeWidth="2.5"
+        />
+        {/* Fins */}
+        <path
+          data-sketch-stroke="true"
+          d="M68 78 L42 74 L58 98 M88 112 L106 132 L114 104"
+          fill="none"
+          stroke="#0f172a"
+          strokeWidth="2.9"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        {/* Flame outline */}
+        <path
+          data-sketch-stroke="true"
+          d="M68 95 C52 104, 38 120, 32 138 C49 133, 66 121, 79 107"
+          fill="none"
+          stroke="#0f172a"
+          strokeWidth="2.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        {/* Yellow & blue sparkles */}
+        <path
+          data-sketch-stroke="true"
+          d="M161 48 L175 43 M163 62 L176 66 M84 36 L78 22 M30 108 L17 104"
+          fill="none"
+          stroke="#facc15"
+          strokeWidth="3"
+          strokeLinecap="round"
+        />
+      </g>
+    </svg>
+  );
+}
+
+/**
  * Genuinely sketchy hand-drawn </> laptop doodle with rough blue marker screen & sparkles.
  */
 export function LaptopCodeDoodle({ className }: DoodleProps) {

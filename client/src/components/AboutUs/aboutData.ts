@@ -22,6 +22,10 @@ export interface AboutContentData {
     heading: string;
     body: string;
   };
+  ourMission: {
+    heading: string;
+    body: string;
+  };
   ourVision: {
     heading: string;
     body: string;
@@ -52,9 +56,13 @@ export const aboutData: AboutContentData = {
     heading: 'WHO WE ARE',
     body: 'Microsoft Learn Student Chapter (MLSC) at CCOEW is a student-led technical community driven by curiosity, collaboration, and innovation. We bring passionate learners together to explore modern technologies, tackle real-world challenges, and grow through hands-on experiences.',
   },
+  ourMission: {
+    heading: 'OUR MISSION',
+    body: 'To harness the power of the global Microsoft Learn Student Ambassadors ecosystem to provide every member with a platform for continuous growth.',
+  },
   ourVision: {
     heading: 'OUR VISION',
-    body: 'To build a thriving student tech ecosystem that nurtures creativity, teamwork, and industry-ready skills using Microsoft technologies.',
+    body: 'Creating a legacy of tech leaders who are defined by both their skills and their commitment to lifting others.',
   },
   whatWeDo: {
     heading: 'WHAT WE DO',

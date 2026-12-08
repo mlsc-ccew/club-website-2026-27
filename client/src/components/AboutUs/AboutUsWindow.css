@@ -525,9 +525,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 18px;
-  padding: 0 8px 2px;
-  flex-wrap: wrap;
+  gap: 16px;
+  padding: 0 4px 2px;
+  flex-wrap: nowrap;
 }
 
 .mlsc-about-logo-reveal-host {
@@ -545,7 +545,7 @@
 }
 
 .mlsc-about-doodle-logo-img {
-  height: 160px;
+  height: clamp(134px, 14vw, 158px);
   width: auto;
   object-fit: contain;
   display: block;
@@ -553,14 +553,14 @@
 }
 
 .mlsc-about-shield-svg {
-  height: 160px;
+  height: clamp(134px, 14vw, 158px);
   width: auto;
   flex-shrink: 0;
 }
 
 .mlsc-about-slash-svg {
-  width: 30px;
-  height: 130px;
+  width: 26px;
+  height: 120px;
   flex-shrink: 0;
 }
 
@@ -569,21 +569,21 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding-right: 36px;
+  padding-right: 26px;
 }
 
 .mlsc-about-hero-title {
   margin: 0;
   font-family: 'Silkscreen', 'Courier New', monospace;
   font-weight: 700;
-  font-size: clamp(28px, 3.8vw, 38px);
+  font-size: clamp(24px, 3.3vw, 36px);
   line-height: 1.05;
   color: #0f172a;
   letter-spacing: 0.5px;
 }
 
 .mlsc-about-underline-svg {
-  width: 196px;
+  width: clamp(160px, 18vw, 196px);
   height: 18px;
   margin-top: 6px;
 }
@@ -655,6 +655,16 @@
   align-items: center;
   justify-content: space-between;
   gap: 22px;
+}
+
+.mlsc-about-split-row-reverse {
+  flex-direction: row-reverse;
+}
+
+.mlsc-about-rocket-svg {
+  width: 176px;
+  height: auto;
+  flex-shrink: 0;
 }
 
 .mlsc-about-text-col {
@@ -1131,12 +1141,18 @@
     padding: 16px 14px 24px;
   }
 
-  .mlsc-about-split-row {
+  .mlsc-about-header {
+    flex-wrap: wrap;
+  }
+
+  .mlsc-about-split-row,
+  .mlsc-about-split-row-reverse {
     flex-direction: column;
     align-items: flex-start;
   }
 
   .mlsc-about-laptop-svg,
+  .mlsc-about-rocket-svg,
   .mlsc-about-target-svg {
     align-self: center;
   }
