@@ -22,7 +22,7 @@
   /* Top-right MLSC logo placement & sizing */
   --logo-top: 2vh;
   --logo-right: 2vw;
-  --logo-height: clamp(64px, 11vh, 110px);
+  --logo-height: clamp(96px, 16vh, 162px);
   /* Shared z-index scale */
   --z-sky: 0;
   --z-clouds: 1;
@@ -604,6 +604,15 @@ h6 {
   }
 }
 
+/* Tablet & smaller screens (width <= 768px) */
+@media (max-width: 768px) {
+  :root {
+    --logo-top: 14px;
+    --logo-right: 16px;
+    --logo-height: 82px;
+  }
+}
+
 /* Portrait phones (width <= 600px) */
 @media (max-width: 600px) {
   :root {
@@ -613,9 +622,9 @@ h6 {
     --icon-col-pitch: 100px;
     --icon-row-pitch: max(92px, 15.5dvh);
     --icon-size: 56px;
-    --logo-top: 10px;
-    --logo-right: 10px;
-    --logo-height: 48px;
+    --logo-top: 12px;
+    --logo-right: 12px;
+    --logo-height: 76px;
   }
 
   .xp-desktop-icon {
