@@ -81,9 +81,14 @@
   }
 }
 
-/* Pause animations when browser tab is hidden */
-.xp-scene.is-paused .xp-cloud {
-  animation-play-state: paused;
+/* Pause animations when browser tab is hidden or user disables animations */
+.xp-scene.is-paused .xp-cloud,
+html.no-animation .xp-cloud {
+  animation-play-state: paused !important;
+}
+
+html.no-animation .xp-scene__layers {
+  transition: none;
 }
 
 /* Reduced motion: keep clouds static at their spread delay positions */

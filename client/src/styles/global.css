@@ -349,6 +349,40 @@ h6 {
   flex-shrink: 0;
 }
 
+.xp-tray__anim-btn {
+  position: absolute;
+  top: 50%;
+  left: calc(28 * var(--s));
+  transform: translate(-50%, -50%);
+  width: clamp(24px, calc(38 * var(--s)), 46px);
+  height: clamp(24px, calc(38 * var(--s)), 46px);
+  padding: 4px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--color-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.xp-tray__anim-icon {
+  width: clamp(16px, calc(30 * var(--s)), 36px);
+  height: clamp(16px, calc(30 * var(--s)), 36px);
+  display: block;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .xp-tray__anim-btn:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+  }
+}
+
+.xp-tray__anim-btn:focus-visible {
+  outline: 1px dotted #ffffff;
+  outline-offset: 1px;
+}
+
 .xp-tray__icon {
   position: absolute;
   top: 50%;
@@ -359,12 +393,12 @@ h6 {
 }
 
 .xp-tray__icon--volume {
-  left: calc(48 * var(--s));
+  left: calc(75 * var(--s));
   width: clamp(18px, calc(36.8 * var(--s)), 44px);
 }
 
 .xp-tray__icon--wifi {
-  left: calc(112 * var(--s));
+  left: calc(123 * var(--s));
   width: clamp(20px, calc(39.2 * var(--s)), 46px);
 }
 
@@ -584,6 +618,20 @@ h6 {
     gap: 10px;
   }
 
+  .xp-tray__anim-btn {
+    position: static;
+    transform: none;
+    width: 24px;
+    height: 24px;
+    padding: 2px;
+    flex-shrink: 0;
+  }
+
+  .xp-tray__anim-icon {
+    width: 16px;
+    height: 16px;
+  }
+
   .xp-tray__icon,
   .xp-clock-wrap {
     position: static;
@@ -737,4 +785,17 @@ h6 {
   .xp-clock-btn {
     font-size: 13px;
   }
+}
+
+/* Disable decorative animations & transitions when user toggles Animations Off */
+html.no-animation *,
+html.no-animation *::before,
+html.no-animation *::after {
+  transition: none !important;
+}
+
+html.no-animation *:not(.xp-cloud),
+html.no-animation *::before,
+html.no-animation *::after {
+  animation: none !important;
 }
