@@ -12,7 +12,7 @@
 .xp-start-menu {
   /* Single proportional scale multiplier (1 = 480x560 desktop reference size) */
   --start-scale: 1;
-  --sm-font: 'Pixelify Sans', Tahoma, sans-serif;
+  --sm-font: var(--font-pixel);
   --sm-cream: #f0ede0;
   --sm-navy: #1b1f5e;
   --sm-border-blue: #0a3fc4;
@@ -282,7 +282,7 @@
   background: radial-gradient(circle at center, #0b1a4a 0%, #000000 72%);
   background-color: #000000;
   color: #eaf2ff;
-  font-family: 'Pixelify Sans', Tahoma, sans-serif;
+  font-family: var(--font-pixel);
   z-index: var(--z-overlay);
 }
 
@@ -316,7 +316,7 @@
 
 .xp-shutdown-overlay__text {
   margin: 0;
-  font-family: 'Pixelify Sans', Tahoma, sans-serif;
+  font-family: var(--font-pixel);
   font-size: 36px;
   font-weight: 600;
   line-height: 1.25;
