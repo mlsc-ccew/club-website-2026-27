@@ -8,6 +8,7 @@ import {
   LANDSCAPE_MOBILE_MAX_HEIGHT,
   type WindowId,
 } from '../config/windows.config';
+import { AboutUsWindow } from './AboutUs/AboutUsWindow';
 import { DesktopIcon } from './DesktopIcon';
 import { Logo } from './Logo/Logo';
 import { ReferenceOverlay } from './ReferenceOverlay';
@@ -66,8 +67,12 @@ export function Desktop({
   const [startMenuOpen, setStartMenuOpen] = useState(false);
   const [isReviewsOpen, setIsReviewsOpen] = useState(false);
   const [isReviewsMinimized, setIsReviewsMinimized] = useState(false);
+  const [isAboutOpen, setIsAboutOpen] = useState(false);
+  const [isAboutMinimized, setIsAboutMinimized] = useState(false);
+  const [activeLocalWindow, setActiveLocalWindow] = useState<'reviews' | 'about' | null>(null);
   const iconRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const reviewsWindowConfig = DESKTOP_WINDOWS.find((item) => item.id === 'reviews');
+  const aboutWindowConfig = DESKTOP_WINDOWS.find((item) => item.id === 'about');
 
   const handleOpenWindow = useCallback(
     (item: DesktopWindowConfig) => {
@@ -75,6 +80,15 @@ export function Desktop({
       if (item.id === 'reviews') {
         setIsReviewsOpen(true);
         setIsReviewsMinimized(false);
+        setIsAboutMinimized(true);
+        setActiveLocalWindow('reviews');
+        return;
+      }
+      if (item.id === 'about') {
+        setIsAboutOpen(true);
+        setIsAboutMinimized(false);
+        setIsReviewsMinimized(true);
+        setActiveLocalWindow('about');
         return;
       }
       if (item.route === '/') {
@@ -148,8 +162,21 @@ export function Desktop({
           onClose={() => {
             setIsReviewsOpen(false);
             setIsReviewsMinimized(false);
+            setActiveLocalWindow(isAboutOpen ? 'about' : null);
           }}
           onMinimize={() => setIsReviewsMinimized(true)}
+        />
+      )}
+
+      {isAboutOpen && (
+        <AboutUsWindow
+          isMinimized={isAboutMinimized}
+          onClose={() => {
+            setIsAboutOpen(false);
+            setIsAboutMinimized(false);
+            setActiveLocalWindow(isReviewsOpen ? 'reviews' : null);
+          }}
+          onMinimize={() => setIsAboutMinimized(true)}
         />
       )}
 
@@ -162,10 +189,26 @@ export function Desktop({
       <Taskbar
         startMenuOpen={startMenuOpen}
         onToggleStartMenu={() => setStartMenuOpen((prev) => !prev)}
-        activeWindow={isReviewsOpen ? reviewsWindowConfig : activeWindow}
-        isMinimized={isReviewsOpen ? isReviewsMinimized : isWindowMinimized}
+        activeWindow={
+          activeLocalWindow === 'about'
+            ? aboutWindowConfig
+            : activeLocalWindow === 'reviews'
+              ? reviewsWindowConfig
+              : activeWindow
+        }
+        isMinimized={
+          activeLocalWindow === 'about'
+            ? isAboutMinimized
+            : activeLocalWindow === 'reviews'
+              ? isReviewsMinimized
+              : isWindowMinimized
+        }
         onRestoreWindow={
-          isReviewsOpen ? () => setIsReviewsMinimized((prev) => !prev) : onRestoreWindow
+          activeLocalWindow === 'about'
+            ? () => setIsAboutMinimized((prev) => !prev)
+            : activeLocalWindow === 'reviews'
+              ? () => setIsReviewsMinimized((prev) => !prev)
+              : onRestoreWindow
         }
       />
 
