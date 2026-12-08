@@ -1,0 +1,1199 @@
+.mlsc-about-layer {
+  position: fixed;
+  inset: 0 0 calc(var(--taskbar-height, 48px) + env(safe-area-inset-bottom)) 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  pointer-events: none;
+  z-index: var(--z-window, 25);
+}
+
+.mlsc-about-layer.mlsc-about-hidden {
+  display: none;
+}
+
+.mlsc-about-window {
+  position: relative;
+  pointer-events: auto;
+  width: min(84vw, 960px);
+  height: min(82vh, 660px);
+  min-height: 380px;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: #ece9d8;
+  border: 3px solid #0831d9;
+  border-radius: 8px 8px 4px 4px;
+  box-shadow:
+    inset 1px 1px 0 #5b9bff,
+    0 12px 30px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+.mlsc-about-window.mlsc-about-maximized {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+
+/* Title Bar */
+.mlsc-about-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 32px;
+  padding: 4px 8px;
+  background: linear-gradient(
+    180deg,
+    #3c8cf8 0%,
+    #0f61e8 22%,
+    #074ec6 85%,
+    #003ca8 100%
+  );
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.mlsc-about-title-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.mlsc-about-app-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.mlsc-about-title {
+  font-family: 'Silkscreen', 'Courier New', monospace;
+  font-weight: 400;
+  font-size: 13px;
+  font-stretch: normal;
+  font-synthesis: none;
+  letter-spacing: 0;
+  line-height: 1.2;
+  transform: none;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.55);
+  -webkit-font-smoothing: none;
+}
+
+.mlsc-about-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.mlsc-about-btn {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #ffffff;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #629df8 0%, #2464dc 100%);
+  color: #ffffff;
+  font-family: Tahoma, 'Segoe UI', Verdana, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.mlsc-about-btn:hover {
+  filter: brightness(1.08);
+}
+
+.mlsc-about-btn:active {
+  filter: brightness(0.92);
+}
+
+.mlsc-about-btn-close {
+  background: linear-gradient(180deg, #f07b67 0%, #d3341f 100%);
+}
+
+/* Menu Bar & Dropdowns */
+.mlsc-about-menubar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 2px 6px;
+  background-color: #ece9d8;
+  border-bottom: 1px solid #aca899;
+  box-shadow: inset 0 1px 0 #ffffff;
+  flex-shrink: 0;
+  z-index: 12;
+}
+
+.mlsc-about-menu-list {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-wrap: wrap;
+}
+
+.mlsc-about-menu-group {
+  position: relative;
+}
+
+.mlsc-about-menu-item {
+  padding: 3px 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #000000;
+  font-family: Tahoma, 'Segoe UI', Verdana, sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.mlsc-about-menu-item:hover,
+.mlsc-about-menu-item:focus-visible,
+.mlsc-about-menu-item.mlsc-about-menu-active {
+  background-color: #316ac5;
+  color: #ffffff;
+  outline: none;
+}
+
+.mlsc-about-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 215px;
+  padding: 3px;
+  background-color: #ffffff;
+  border: 1px solid #aca899;
+  box-shadow:
+    inset 1px 1px 0 #ffffff,
+    3px 3px 6px rgba(0, 0, 0, 0.28);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+}
+
+.mlsc-about-dropdown-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 5px 10px 5px 24px;
+  position: relative;
+  border: none;
+  background: transparent;
+  color: #0f172a;
+  font-family: Tahoma, 'Segoe UI', Verdana, sans-serif;
+  font-size: 12px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.mlsc-about-dropdown-item:hover:not(:disabled),
+.mlsc-about-dropdown-item:focus-visible:not(:disabled) {
+  background-color: #316ac5;
+  color: #ffffff;
+  outline: none;
+}
+
+.mlsc-about-dropdown-item:disabled {
+  color: #9ca3af;
+}
+
+.mlsc-about-dropdown-check {
+  position: absolute;
+  left: 7px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.mlsc-about-dropdown-shortcut {
+  font-size: 11px;
+  opacity: 0.75;
+}
+
+.mlsc-about-dropdown-divider {
+  height: 1px;
+  margin: 3px 4px;
+  background-color: #d4d0c8;
+}
+
+.mlsc-about-quick-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mlsc-about-quick-btn {
+  height: 22px;
+  padding: 0 7px;
+  border: 1px solid #aca899;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #ffffff 0%, #ece9d8 100%);
+  color: #0f172a;
+  font-family: Tahoma, 'Segoe UI', Verdana, sans-serif;
+  font-size: 11px;
+  line-height: 1;
+}
+
+.mlsc-about-quick-btn:hover:not(:disabled) {
+  background: linear-gradient(180deg, #f5f9ff 0%, #dce8fc 100%);
+  border-color: #316ac5;
+}
+
+.mlsc-about-quick-btn:disabled {
+  opacity: 0.45;
+}
+
+/* Main Paint Workspace (Left Tool Box + Center Scrollable Canvas) */
+.mlsc-about-workspace {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  background-color: #ece9d8;
+}
+
+/* Left 2-Column MS Paint Tool Box */
+.mlsc-about-toolbox {
+  width: 64px;
+  padding: 6px 5px;
+  background-color: #ece9d8;
+  border-right: 1px solid #aca899;
+  box-shadow: inset -1px 0 0 #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  overflow-y: auto;
+}
+
+.mlsc-about-tool-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 25px);
+  gap: 2px;
+}
+
+.mlsc-about-tool-btn {
+  width: 25px;
+  height: 25px;
+  padding: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ece9d8;
+  border-top: 1px solid #ffffff;
+  border-left: 1px solid #ffffff;
+  border-right: 1px solid #808080;
+  border-bottom: 1px solid #808080;
+}
+
+.mlsc-about-tool-btn:hover {
+  background-color: #f5f4ec;
+}
+
+.mlsc-about-tool-btn.mlsc-about-tool-selected {
+  background-color: #ffffff;
+  background-image: radial-gradient(#d4d0c8 0.75px, transparent 0.75px);
+  background-size: 3px 3px;
+  border-top: 1px solid #404040;
+  border-left: 1px solid #404040;
+  border-right: 1px solid #ffffff;
+  border-bottom: 1px solid #ffffff;
+}
+
+.mlsc-about-tool-svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+.mlsc-about-tool-options {
+  width: 50px;
+  padding: 5px 4px;
+  border-top: 1px solid #808080;
+  border-left: 1px solid #808080;
+  border-right: 1px solid #ffffff;
+  border-bottom: 1px solid #ffffff;
+  background-color: #ece9d8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.mlsc-about-size-btn {
+  width: 100%;
+  height: 18px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  background: transparent;
+}
+
+.mlsc-about-size-btn.mlsc-about-size-selected {
+  background-color: #316ac5;
+}
+
+.mlsc-about-size-dot {
+  display: block;
+  border-radius: 999px;
+  background-color: #0f172a;
+}
+
+.mlsc-about-size-selected .mlsc-about-size-dot {
+  background-color: #ffffff;
+}
+
+/* Scrollable MS Paint Gray Mat & White Sheet (thin 8-10px gray border) */
+.mlsc-about-viewport {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  background-color: #8b8d94;
+  border-top: 2px solid #404040;
+  border-left: 2px solid #404040;
+  border-right: 1px solid #ffffff;
+  border-bottom: 1px solid #ffffff;
+  overflow-y: scroll;
+  overflow-x: auto;
+  padding: 8px 10px 10px;
+  scrollbar-width: auto;
+  scrollbar-color: #c8c4b8 #f1efe2;
+}
+
+.mlsc-about-viewport::-webkit-scrollbar {
+  width: 17px;
+  height: 17px;
+}
+
+.mlsc-about-viewport::-webkit-scrollbar-track {
+  background-color: #f1efe2;
+  border-left: 1px solid #d4d0c8;
+  border-top: 1px solid #d4d0c8;
+}
+
+.mlsc-about-viewport::-webkit-scrollbar-thumb {
+  background-color: #d4d0c8;
+  border-top: 1px solid #ffffff;
+  border-left: 1px solid #ffffff;
+  border-right: 1px solid #808080;
+  border-bottom: 1px solid #808080;
+  box-shadow:
+    inset 1px 1px 0 #ece9d8,
+    inset -1px -1px 0 #aca899;
+}
+
+.mlsc-about-viewport::-webkit-scrollbar-button {
+  width: 17px;
+  height: 17px;
+  background-color: #ece9d8;
+  border-top: 1px solid #ffffff;
+  border-left: 1px solid #ffffff;
+  border-right: 1px solid #808080;
+  border-bottom: 1px solid #808080;
+}
+
+.mlsc-about-viewport::-webkit-scrollbar-corner {
+  background-color: #ece9d8;
+}
+
+.mlsc-about-sheet-stage {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  transform-origin: top center;
+}
+
+.mlsc-about-sheet-stage.mlsc-about-zoomed {
+  transform: scale(1.15);
+  margin-bottom: 15%;
+}
+
+.mlsc-about-sheet {
+  position: relative;
+  width: 100%;
+  background-color: #ffffff;
+  border: 1px solid #1e293b;
+  box-shadow: 3px 3px 0 rgba(15, 23, 42, 0.22);
+  padding: 16px 32px 22px;
+  color: #0f172a;
+}
+
+.mlsc-about-svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.mlsc-about-sketch-host {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mlsc-about-sketch-host.mlsc-about-sketch-block {
+  display: flex;
+  width: 100%;
+}
+
+.mlsc-about-marker-fill {
+  transition: opacity 0.42s ease;
+}
+
+.mlsc-about-live-pencil {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  transform: translate(-3px, -19px);
+  pointer-events: none;
+  z-index: 15;
+  filter: drop-shadow(1px 2px 1px rgba(15, 23, 42, 0.35));
+}
+
+/* Ephemeral Transparent Drawing Canvas */
+.mlsc-about-draw-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 6;
+  touch-action: none;
+}
+
+.mlsc-about-draw-canvas.mlsc-about-canvas-passthru {
+  pointer-events: none;
+}
+
+.mlsc-about-draw-canvas.mlsc-about-cursor-crosshair {
+  cursor: crosshair;
+}
+
+.mlsc-about-draw-canvas.mlsc-about-cursor-text {
+  cursor: text;
+}
+
+.mlsc-about-draw-canvas.mlsc-about-cursor-zoom {
+  cursor: zoom-in;
+}
+
+.mlsc-about-text-input {
+  position: absolute;
+  z-index: 10;
+  min-width: 140px;
+  max-width: 280px;
+  padding: 2px 6px;
+  border: 1px dashed #2563eb;
+  background: rgba(255, 255, 255, 0.88);
+  font-family: 'IBM Plex Mono', 'Courier New', monospace;
+  font-size: 14px;
+  font-weight: 500;
+  outline: none;
+}
+
+/* About Us Content Layout Inside Sheet */
+.mlsc-about-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* 1. Header */
+.mlsc-about-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 0 8px 2px;
+  flex-wrap: wrap;
+}
+
+.mlsc-about-logo-reveal-host {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mlsc-about-logo-clip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mlsc-about-doodle-logo-img {
+  height: 160px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  mix-blend-mode: multiply;
+}
+
+.mlsc-about-shield-svg {
+  height: 160px;
+  width: auto;
+  flex-shrink: 0;
+}
+
+.mlsc-about-slash-svg {
+  width: 30px;
+  height: 130px;
+  flex-shrink: 0;
+}
+
+.mlsc-about-title-block {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-right: 36px;
+}
+
+.mlsc-about-hero-title {
+  margin: 0;
+  font-family: 'Silkscreen', 'Courier New', monospace;
+  font-weight: 700;
+  font-size: clamp(28px, 3.8vw, 38px);
+  line-height: 1.05;
+  color: #0f172a;
+  letter-spacing: 0.5px;
+}
+
+.mlsc-about-underline-svg {
+  width: 196px;
+  height: 18px;
+  margin-top: 6px;
+}
+
+.mlsc-about-hero-sparkles-host {
+  position: absolute;
+  top: -12px;
+  right: -6px;
+  width: 40px;
+  height: 36px;
+}
+
+.mlsc-about-hero-sparkles {
+  width: 40px;
+  height: 36px;
+}
+
+/* Section Heading with Light-Blue Paint Brush Highlight */
+.mlsc-about-heading-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.mlsc-about-heading-wrap.mlsc-about-heading-center {
+  align-self: center;
+  margin-bottom: 12px;
+}
+
+.mlsc-about-heading-box {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 20px;
+  min-height: 38px;
+}
+
+.mlsc-about-section-heading {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-family: 'Silkscreen', 'Courier New', monospace;
+  font-weight: 700;
+  font-size: 19px;
+  line-height: 1.2;
+  color: #0f172a;
+  white-space: nowrap;
+}
+
+.mlsc-about-heading-sparkles {
+  width: 34px;
+  height: 30px;
+  flex-shrink: 0;
+}
+
+/* 2. Who We Are & 4. Our Vision Rows */
+.mlsc-about-section {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0;
+}
+
+.mlsc-about-split-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+}
+
+.mlsc-about-text-col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.mlsc-about-body-text {
+  margin: 0;
+  font-family: 'IBM Plex Mono', 'Courier New', monospace;
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.6;
+  color: #0f172a;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.mlsc-about-laptop-svg {
+  width: 184px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.mlsc-about-target-svg {
+  width: 168px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+/* 3. Subtle Hand-Drawn Wavy Blue Brush Dividers */
+.mlsc-about-wave-wrap {
+  width: 100%;
+  margin: 2px 0;
+}
+
+.mlsc-about-wave-svg {
+  width: 100%;
+  height: 22px;
+  display: block;
+}
+
+/* 5. What We Do Single Horizontal 4-Column Row */
+.mlsc-about-what-row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 2px;
+}
+
+.mlsc-about-what-item-wrap {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+
+.mlsc-about-what-card {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 6px 4px;
+  border-radius: 4px;
+  transition: background-color 0.15s ease;
+}
+
+.mlsc-about-what-card.mlsc-about-what-hovered,
+.mlsc-about-what-card:hover,
+.mlsc-about-what-card:focus-visible {
+  background-color: rgba(191, 219, 254, 0.25);
+  outline: none;
+}
+
+.mlsc-about-what-card.mlsc-about-what-hovered .mlsc-about-mini-doodle,
+.mlsc-about-what-card:hover .mlsc-about-mini-doodle,
+.mlsc-about-what-card:focus-visible .mlsc-about-mini-doodle {
+  animation: mlsc-about-wiggle 0.45s ease-in-out;
+}
+
+@keyframes mlsc-about-wiggle {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  25% {
+    transform: rotate(-4deg) scale(1.06);
+  }
+  55% {
+    transform: rotate(3.5deg) scale(1.07);
+  }
+  80% {
+    transform: rotate(-2deg) scale(1.04);
+  }
+  100% {
+    transform: rotate(0deg) scale(1.03);
+  }
+}
+
+.mlsc-about-mini-doodle {
+  width: 94px;
+  height: 70px;
+  margin-bottom: 4px;
+}
+
+.mlsc-about-what-label {
+  font-family: 'IBM Plex Mono', 'Courier New', monospace;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.mlsc-about-vdivider-svg {
+  width: 10px;
+  height: 62px;
+  flex-shrink: 0;
+}
+
+/* Retro Yellow XP Hover Tooltip */
+.mlsc-about-xp-tooltip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  transform: translateX(-50%);
+  width: 210px;
+  padding: 7px 9px;
+  background-color: #ffffe1;
+  border: 1px solid #000000;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.25);
+  font-family: 'IBM Plex Mono', 'Courier New', monospace;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: #0f172a;
+  text-align: left;
+  z-index: 18;
+  pointer-events: none;
+}
+
+/* 6. Our Values Highlighter Pills (single horizontal row on desktop) */
+.mlsc-about-values-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: nowrap;
+}
+
+.mlsc-about-value-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 18px;
+  min-width: 158px;
+  height: 40px;
+  border: none;
+  background: transparent;
+  transition: transform 0.14s ease;
+}
+
+.mlsc-about-value-pill:hover {
+  transform: translateY(-2px) rotate(-1deg);
+}
+
+.mlsc-about-value-pill:active {
+  transform: scale(0.97);
+}
+
+.mlsc-about-value-burst {
+  position: absolute;
+  inset: -14px -12px;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.mlsc-about-burst-star {
+  position: absolute;
+  font-size: 13px;
+  line-height: 1;
+  color: #facc15;
+  text-shadow: 0 0 1px #0f172a, 1px 1px 0 #0f172a;
+  animation: mlsc-about-sparkle-pop 0.65s ease-out forwards;
+}
+
+.mlsc-about-burst-1 {
+  left: 10%;
+  top: 6%;
+  --mlsc-tx: -12px;
+  --mlsc-ty: -14px;
+}
+
+.mlsc-about-burst-2 {
+  right: 8%;
+  top: 4%;
+  color: #2563eb;
+  --mlsc-tx: 14px;
+  --mlsc-ty: -15px;
+}
+
+.mlsc-about-burst-3 {
+  left: 48%;
+  top: -2%;
+  --mlsc-tx: 0px;
+  --mlsc-ty: -18px;
+}
+
+.mlsc-about-burst-4 {
+  left: 16%;
+  bottom: 4%;
+  color: #f87171;
+  --mlsc-tx: -10px;
+  --mlsc-ty: 13px;
+}
+
+.mlsc-about-burst-5 {
+  right: 14%;
+  bottom: 4%;
+  color: #22c55e;
+  --mlsc-tx: 12px;
+  --mlsc-ty: 12px;
+}
+
+@keyframes mlsc-about-sparkle-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) translate(0, 0);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1.25) translate(calc(var(--mlsc-tx) * 0.5), calc(var(--mlsc-ty) * 0.5));
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.6) translate(var(--mlsc-tx), var(--mlsc-ty));
+  }
+}
+
+.mlsc-about-value-blob-host {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.mlsc-about-value-blob {
+  width: 100%;
+  height: 100%;
+}
+
+.mlsc-about-highlight-host {
+  position: absolute;
+  inset: -3px -12px;
+  width: calc(100% + 24px);
+  height: calc(100% + 6px);
+  z-index: 0;
+}
+
+.mlsc-about-highlight-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.mlsc-about-value-star {
+  position: relative;
+  z-index: 1;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.mlsc-about-value-label {
+  position: relative;
+  z-index: 1;
+  font-family: 'IBM Plex Mono', 'Courier New', monospace;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.mlsc-about-footer-doodle {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -10px;
+  padding-top: 0;
+}
+
+.mlsc-about-corner-pencil {
+  width: 112px;
+  height: 50px;
+}
+
+/* Bottom 2-Row MS Paint Color Palette */
+.mlsc-about-colorbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  background-color: #ece9d8;
+  border-top: 1px solid #ffffff;
+  border-bottom: 1px solid #aca899;
+  flex-shrink: 0;
+}
+
+.mlsc-about-active-swatches {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-top: 1px solid #808080;
+  border-left: 1px solid #808080;
+  border-right: 1px solid #ffffff;
+  border-bottom: 1px solid #ffffff;
+  background-color: #d4d0c8;
+  flex-shrink: 0;
+}
+
+.mlsc-about-swatch-bg {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 16px;
+  height: 16px;
+  border: 1px solid #808080;
+}
+
+.mlsc-about-swatch-fg {
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  width: 16px;
+  height: 16px;
+  border: 1px solid #000000;
+  box-shadow: inset 0 0 0 1px #ffffff;
+}
+
+.mlsc-about-palette-grid {
+  display: grid;
+  grid-template-columns: repeat(14, 17px);
+  grid-template-rows: repeat(2, 17px);
+  gap: 2px;
+}
+
+.mlsc-about-swatch {
+  width: 17px;
+  height: 17px;
+  padding: 0;
+  border-top: 1px solid #808080;
+  border-left: 1px solid #808080;
+  border-right: 1px solid #ffffff;
+  border-bottom: 1px solid #ffffff;
+}
+
+.mlsc-about-swatch.mlsc-about-swatch-selected {
+  outline: 1px solid #000000;
+  outline-offset: 0;
+}
+
+/* Classic Sunken Status Bar */
+.mlsc-about-statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 3px 4px;
+  background-color: #ece9d8;
+  border-top: 1px solid #ffffff;
+  font-family: Tahoma, 'Segoe UI', Verdana, sans-serif;
+  font-size: 11px;
+  color: #0f172a;
+  flex-shrink: 0;
+}
+
+.mlsc-about-status-panel {
+  padding: 2px 8px;
+  border-top: 1px solid #aca899;
+  border-left: 1px solid #aca899;
+  border-right: 1px solid #ffffff;
+  border-bottom: 1px solid #ffffff;
+  background-color: #ece9d8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mlsc-about-status-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.mlsc-about-status-coords {
+  min-width: 110px;
+  text-align: right;
+}
+
+/* Retro About Paint Dialog */
+.mlsc-about-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 40;
+}
+
+.mlsc-about-modal {
+  width: min(390px, 100%);
+  background-color: #ece9d8;
+  border: 3px solid #0831d9;
+  border-radius: 6px 6px 3px 3px;
+  box-shadow:
+    inset 1px 1px 0 #5b9bff,
+    0 10px 24px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+}
+
+.mlsc-about-modal-body {
+  padding: 16px;
+  font-family: Tahoma, 'Segoe UI', Verdana, sans-serif;
+  font-size: 12px;
+  color: #0f172a;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mlsc-about-modal-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.mlsc-about-modal-icon {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.mlsc-about-modal-copy {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.mlsc-about-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.mlsc-about-xp-btn {
+  min-width: 74px;
+  padding: 5px 14px;
+  border-top: 1px solid #ffffff;
+  border-left: 1px solid #ffffff;
+  border-right: 1px solid #404040;
+  border-bottom: 1px solid #404040;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #ffffff 0%, #ece9d8 100%);
+  color: #000000;
+  font-family: Tahoma, 'Segoe UI', Verdana, sans-serif;
+  font-size: 12px;
+}
+
+/* Responsive Adjustments (What We Do wraps ONLY below 640px) */
+@media (max-width: 639px) {
+  .mlsc-about-sheet {
+    padding: 16px 14px 24px;
+  }
+
+  .mlsc-about-split-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .mlsc-about-laptop-svg,
+  .mlsc-about-target-svg {
+    align-self: center;
+  }
+
+  .mlsc-about-what-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .mlsc-about-vdivider-svg {
+    display: none;
+  }
+
+  .mlsc-about-values-row {
+    flex-wrap: wrap;
+  }
+
+  .mlsc-about-palette-grid {
+    grid-template-columns: repeat(14, 14px);
+    grid-template-rows: repeat(2, 14px);
+  }
+
+  .mlsc-about-swatch {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+@media (max-width: 600px) {
+  .mlsc-about-layer {
+    padding: 0;
+  }
+
+  .mlsc-about-window {
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+  }
+
+  .mlsc-about-titlebar {
+    min-height: 44px;
+  }
+
+  .mlsc-about-btn {
+    width: 34px;
+    height: 34px;
+    font-size: 15px;
+  }
+
+  .mlsc-about-toolbox {
+    width: 56px;
+    padding: 4px 2px;
+  }
+
+  .mlsc-about-palette-grid {
+    grid-template-columns: repeat(7, 16px);
+    grid-template-rows: repeat(4, 16px);
+  }
+}
