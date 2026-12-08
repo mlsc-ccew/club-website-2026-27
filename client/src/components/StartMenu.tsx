@@ -33,14 +33,9 @@ function PixelArrowIcon({ className }: { className?: string }) {
 /**
  * Crisp pixel-art CRT monitor and desktop unit matching the XP welcome panel icon.
  */
-function PixelMonitorIcon() {
+function PixelMonitorIcon({ className = 'xp-start-menu__monitor' }: { className?: string }) {
   return (
-    <svg
-      className="xp-start-menu__monitor"
-      viewBox="0 0 32 32"
-      aria-hidden="true"
-      shapeRendering="crispEdges"
-    >
+    <svg className={className} viewBox="0 0 32 32" aria-hidden="true" shapeRendering="crispEdges">
       {/* CRT outer outline */}
       <rect x="4" y="2" width="24" height="19" fill="#18181b" />
       {/* Bezel highlights and cream casing */}
@@ -101,6 +96,37 @@ function PixelPowerIcon() {
     </svg>
   );
 }
+
+interface ShutdownStar {
+  id: number;
+  top: string;
+  left: string;
+  sizePx: number;
+  color: string;
+  durationSec: number;
+  delaySec: number;
+}
+
+const SHUTDOWN_STARS: readonly ShutdownStar[] = [
+  { id: 1, top: '8%', left: '11%', sizePx: 3, color: '#ffffff', durationSec: 2.6, delaySec: 0.1 },
+  { id: 2, top: '14%', left: '28%', sizePx: 2, color: '#cfe4ff', durationSec: 3.4, delaySec: 1.2 },
+  { id: 3, top: '10%', left: '54%', sizePx: 4, color: '#9cc3ff', durationSec: 2.9, delaySec: 0.5 },
+  { id: 4, top: '18%', left: '76%', sizePx: 3, color: '#ffffff', durationSec: 3.7, delaySec: 1.9 },
+  { id: 5, top: '12%', left: '90%', sizePx: 2, color: '#cfe4ff', durationSec: 2.3, delaySec: 0.8 },
+  { id: 6, top: '28%', left: '16%', sizePx: 4, color: '#9cc3ff', durationSec: 3.2, delaySec: 2.1 },
+  { id: 7, top: '33%', left: '41%', sizePx: 2, color: '#ffffff', durationSec: 2.8, delaySec: 0.3 },
+  { id: 8, top: '26%', left: '66%', sizePx: 3, color: '#cfe4ff', durationSec: 3.9, delaySec: 1.5 },
+  { id: 9, top: '35%', left: '87%', sizePx: 3, color: '#ffffff', durationSec: 2.4, delaySec: 2.7 },
+  { id: 10, top: '49%', left: '7%', sizePx: 2, color: '#9cc3ff', durationSec: 3.5, delaySec: 0.9 },
+  { id: 11, top: '56%', left: '93%', sizePx: 4, color: '#cfe4ff', durationSec: 2.7, delaySec: 1.7 },
+  { id: 12, top: '67%', left: '19%', sizePx: 3, color: '#ffffff', durationSec: 3.1, delaySec: 2.4 },
+  { id: 13, top: '74%', left: '34%', sizePx: 2, color: '#9cc3ff', durationSec: 2.5, delaySec: 0.4 },
+  { id: 14, top: '71%', left: '62%', sizePx: 3, color: '#cfe4ff', durationSec: 3.8, delaySec: 1.1 },
+  { id: 15, top: '68%', left: '82%', sizePx: 2, color: '#ffffff', durationSec: 2.9, delaySec: 2.9 },
+  { id: 16, top: '86%', left: '12%', sizePx: 4, color: '#cfe4ff', durationSec: 3.3, delaySec: 0.6 },
+  { id: 17, top: '89%', left: '48%', sizePx: 3, color: '#ffffff', durationSec: 2.2, delaySec: 1.4 },
+  { id: 18, top: '84%', left: '74%', sizePx: 3, color: '#9cc3ff', durationSec: 3.6, delaySec: 2.2 },
+];
 
 export function StartMenu({ isOpen, onClose, onSelectWindow }: StartMenuProps) {
   const menuRef = useRef<HTMLDivElement>(null);
@@ -240,17 +266,63 @@ export function StartMenu({ isOpen, onClose, onSelectWindow }: StartMenuProps) {
           aria-label="Shutting down MLSC Explorer"
           onClick={() => setIsShutDown(false)}
         >
-          <p className="xp-shutdown-overlay__text">MLSC Explorer is shutting down...</p>
-          <button
-            type="button"
-            className="xp-shutdown-overlay__wake"
-            onClick={(e) => {
-              e.stopPropagation();
-              setIsShutDown(false);
-            }}
-          >
-            Turn On
-          </button>
+          <div className="xp-shutdown-overlay__stars" aria-hidden="true">
+            {SHUTDOWN_STARS.map((star) => (
+              <span
+                key={star.id}
+                className="xp-shutdown-overlay__star"
+                style={{
+                  top: star.top,
+                  left: star.left,
+                  width: `${star.sizePx}px`,
+                  height: `${star.sizePx}px`,
+                  backgroundColor: star.color,
+                  animationDuration: `${star.durationSec}s`,
+                  animationDelay: `${star.delaySec}s`,
+                }}
+              />
+            ))}
+          </div>
+
+          <div className="xp-shutdown-overlay__entry xp-shutdown-overlay__entry--1">
+            <PixelMonitorIcon className="xp-shutdown-overlay__logo" />
+          </div>
+
+          <div className="xp-shutdown-overlay__entry xp-shutdown-overlay__entry--2">
+            <p className="xp-shutdown-overlay__text">
+              MLSC Explorer is shutting down
+              <span className="xp-shutdown-overlay__dots" aria-hidden="true">
+                <span className="xp-shutdown-overlay__dot xp-shutdown-overlay__dot--1">.</span>
+                <span className="xp-shutdown-overlay__dot xp-shutdown-overlay__dot--2">.</span>
+                <span className="xp-shutdown-overlay__dot xp-shutdown-overlay__dot--3">.</span>
+              </span>
+            </p>
+          </div>
+
+          <div className="xp-shutdown-overlay__entry xp-shutdown-overlay__entry--3">
+            <button
+              type="button"
+              className="xp-shutdown-overlay__wake"
+              onClick={(e) => {
+                e.stopPropagation();
+                setIsShutDown(false);
+              }}
+            >
+              <svg
+                className="xp-shutdown-overlay__wake-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                aria-hidden="true"
+              >
+                <line x1="12" y1="3" x2="12" y2="12" />
+                <path d="M18.36 6.64a9 9 0 1 1-12.73 0" />
+              </svg>
+              <span>Turn On</span>
+            </button>
+          </div>
         </div>
       )}
     </>

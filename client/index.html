@@ -11,6 +11,24 @@
       rel="stylesheet"
     />
     <title>MLSC Explorer Home</title>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('animationEnabled');
+          var enabled =
+            saved !== null
+              ? saved === 'true'
+              : !(
+                  window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+                );
+          if (!enabled) {
+            document.documentElement.classList.add('no-animation');
+          }
+        } catch (e) {
+          // Ignore storage access errors.
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -4,6 +4,7 @@
   right: calc(var(--logo-right) + env(safe-area-inset-right));
   height: var(--logo-height);
   width: auto;
+  object-fit: contain;
   z-index: var(--z-logo);
   image-rendering: auto;
   filter: drop-shadow(0 2px 3px rgba(0, 0, 40, 0.35));

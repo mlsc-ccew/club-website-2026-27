@@ -6,6 +6,7 @@ import { ACHIEVEMENTS_DATA } from '../data/achievements';
 import { EVENTS_DATA } from '../data/events';
 import { REVIEWS_DATA } from '../data/reviews';
 import { TEAM_DATA } from '../data/team';
+import { MeetTheTeamPage } from '../components/MeetTheTeam/MeetTheTeam';
 
 interface SectionPageProps {
   config: DesktopWindowConfig;
@@ -30,6 +31,14 @@ export function SectionPage({ config, isHomeRoute = false }: SectionPageProps) {
   if (isHomeRoute && !state?.openHome) {
     return <Desktop />;
   }
+
+ if (config.id === 'team') {
+  return (
+    <DesktopWindowLayout config={config}>
+      <MeetTheTeamPage embedded />
+    </DesktopWindowLayout>
+  );
+}
 
   const staticCount = STATIC_ENTRY_COUNTS[config.id];
 
