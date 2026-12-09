@@ -171,6 +171,7 @@ const FOLDER_GROUPS: FolderGroup[] = [
       { id: "content", label: "Content", icon: "✍️", keywords: ["content"] },
       { id: "finance", label: "Finance", icon: "💰", keywords: ["finance", "treasury"] },
       { id: "pr", label: "PR", icon: "🤝", keywords: ["pr", "public-relations", "public relations", "outreach", "events"] },
+      { id: "design", label: "Design", icon: "🎨", keywords: ["design"] },
     ],
   },
 ];

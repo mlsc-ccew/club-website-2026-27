@@ -635,7 +635,7 @@
 .mts-panel {
   position: relative;
   flex: 1 1 auto;
-  min-height: 245px;
+  min-height: 265px;
   margin-top: -2px;
   display: flex;
   flex-direction: column;
@@ -667,10 +667,10 @@
   min-height: 0;
   display: flex;
   justify-content: safe center;
-  align-items: center;
+  align-items: stretch;
   overflow-x: auto;
   overflow-y: hidden;
-  padding: 10px 0 4px;
+  padding: 8px 0 4px;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
 }
@@ -683,6 +683,7 @@
   flex: 0 0 33.333%;
   min-width: 0;
   display: flex;
+  align-items: stretch;
   justify-content: center;
   padding: 0 8px;
   scroll-snap-align: start;
@@ -748,8 +749,9 @@
 /* ================= Mini-Window Member Cards ================= */
 .mts-card {
   position: relative;
-  flex: 0 1 172px;
-  width: 172px;
+  flex: 0 1 196px;
+  width: 196px;
+  min-height: 248px;
   min-width: 0;
   cursor: pointer;
   display: flex;
@@ -817,8 +819,9 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  padding: 7px 8px 8px;
+  justify-content: space-between;
+  gap: 5px;
+  padding: 8px 9px 9px;
   text-align: center;
 }
 
@@ -857,9 +860,10 @@
 .mts-card__role {
   flex: 0 0 auto;
   max-width: 100%;
-  padding: 1.5px 11px;
+  padding: 2.5px 11px;
   font-size: 10.5px;
   font-weight: 700;
+  line-height: 1.2;
   text-align: center;
   color: #3d1e6d;
   background: #e4ccff;
@@ -1046,6 +1050,7 @@
   background: linear-gradient(180deg, #cbdcfa 0%, #dfebff 100%);
   box-shadow: 0 0 0 100vmax #cfe0fc;
   clip-path: inset(0 -100vmax -100vmax -100vmax);
+  container-type: inline-size;
 }
 
 .mts-window.is-embedded {
@@ -1079,14 +1084,14 @@
 
 .mts-root.is-embedded .mts-panel {
   flex: 1;
-  min-height: 245px;
+  min-height: 265px;
 }
 
 .mts-root.is-embedded .mts-carousel {
   flex: 1;
 }
 
-/* ================= Responsive ================= */
+/* ================= Responsive (Viewport + Narrow Window) ================= */
 @media (max-width: 960px) {
   .mts-hero {
     padding: 4px 145px 10px 40px;
@@ -1107,8 +1112,9 @@
     grid-template-columns: 1fr;
     overflow-y: auto;
   }
-  .mts-side {
-    max-height: 210px;
+  .mts-side,
+  .mts-root.is-embedded .mts-side {
+    max-height: none;
   }
   .mts-back,
   .mts-note,
@@ -1117,11 +1123,40 @@
     display: none;
   }
   .mts-hero {
-    padding: 6px 0 10px;
+    padding: 8px 0 10px;
   }
   .mts-hero h1 {
     white-space: normal;
-    font-size: 26px;
+    font-size: 24px;
+  }
+  .mts-panel {
+    padding: 12px 38px 12px;
+  }
+  .mts-slide {
+    flex-basis: 100%;
+  }
+}
+
+@container (max-width: 720px) {
+  .mts-body {
+    grid-template-columns: 1fr;
+  }
+  .mts-side,
+  .mts-root.is-embedded .mts-side {
+    max-height: none;
+  }
+  .mts-back,
+  .mts-note,
+  .mts-cursor,
+  .mts-laptop {
+    display: none;
+  }
+  .mts-hero {
+    padding: 8px 0 10px;
+  }
+  .mts-hero h1 {
+    white-space: normal;
+    font-size: 24px;
   }
   .mts-panel {
     padding: 12px 38px 12px;
