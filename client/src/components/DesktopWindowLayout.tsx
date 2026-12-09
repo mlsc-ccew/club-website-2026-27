@@ -6,6 +6,7 @@ import type { DesktopWindowConfig } from '../config/windows.config';
 
 interface DesktopWindowLayoutProps {
   config: DesktopWindowConfig;
+  bodyClassName?: string;
   children?: ReactNode;
 }
 
@@ -13,7 +14,7 @@ interface DesktopWindowLayoutProps {
  * Shared layout for routed sections: renders the desktop behind an XP WindowFrame
  * with minimize, restore (via taskbar), maximize, and close (returns to clean desktop "/").
  */
-export function DesktopWindowLayout({ config, children }: DesktopWindowLayoutProps) {
+export function DesktopWindowLayout({ config, bodyClassName, children }: DesktopWindowLayoutProps) {
   const navigate = useNavigate();
   const [isMinimized, setIsMinimized] = useState(false);
 
@@ -37,6 +38,7 @@ export function DesktopWindowLayout({ config, children }: DesktopWindowLayoutPro
           icon={config.iconSrc}
           onClose={handleClose}
           onMinimize={() => setIsMinimized(true)}
+          bodyClassName={bodyClassName}
         >
           {children ?? (
             <>

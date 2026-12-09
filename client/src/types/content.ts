@@ -1,6 +1,7 @@
 export interface EventMedia {
   url: string;
   type: 'photo' | 'video';
+  label?: string;
 }
 
 export interface EventItem {
@@ -11,6 +12,7 @@ export interface EventItem {
   type: 'past' | 'upcoming';
   coverImage?: string;
   media?: EventMedia[];
+  websiteUrl?: string;
 }
 
 export interface ReviewItem {

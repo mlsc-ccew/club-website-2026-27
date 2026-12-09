@@ -5,13 +5,21 @@ interface WindowFrameProps {
   icon?: string;
   onClose: () => void;
   onMinimize?: () => void;
+  bodyClassName?: string;
   children: ReactNode;
 }
 
 /**
  * Reusable Windows XP-style window frame for section windows and future dialogs.
  */
-export function WindowFrame({ title, icon, onClose, onMinimize, children }: WindowFrameProps) {
+export function WindowFrame({
+  title,
+  icon,
+  onClose,
+  onMinimize,
+  bodyClassName,
+  children,
+}: WindowFrameProps) {
   const [isMaximized, setIsMaximized] = useState(false);
 
   useEffect(() => {
@@ -66,7 +74,7 @@ export function WindowFrame({ title, icon, onClose, onMinimize, children }: Wind
           </div>
         </header>
 
-        <div className="xp-window__body">{children}</div>
+        <div className={`xp-window__body${bodyClassName ? ` ${bodyClassName}` : ''}`}>{children}</div>
       </section>
     </div>
   );

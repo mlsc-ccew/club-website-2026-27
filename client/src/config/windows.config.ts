@@ -39,7 +39,7 @@ export const DESKTOP_WINDOWS: DesktopWindowConfig[] = [
     label: 'Events',
     route: '/events',
     iconSrc: iconEvents,
-    windowTitle: 'Events',
+    windowTitle: 'Events - MLSC CCOEW',
     placeholderBody: 'Coming soon',
   },
   {
